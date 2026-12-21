@@ -27,4 +27,4 @@ description: "One or two sentence summary."
 <p>The story.</p>
 ```
 
-`type` is `news`, `explainer`, `take` (Perspective) or `voices` (Your Voices, which also needs `byline: "Name"`). Stories with `Legislature` in `places` also show on Session Watch. End with a `<div class="sources">` block.
+`type` is `news`, `explainer`, `take` (Perspective) or `voices` (Your Voices, which also needs `byline: "Name"`). Stories with `Legislature` in `places` also show on Session Watch. End with a `<div class="sources">` block. Add `archived: true` to keep an old story off the home page, and `updated: "date"` plus a dated note when you change one.

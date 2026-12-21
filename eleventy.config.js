@@ -27,7 +27,7 @@ export default function (config) {
   config.addFilter("withScope", (list, s) => (list || []).filter((p) => (p.data.places || []).includes(s)));
   config.addFilter("postList", (list) => json((list || []).slice(0, 50).map((p) => ({
     slug: p.fileSlug, url: clean(p.url), title: esc(p.data.title), type: p.data.type, date: central(p.date),
-    scope: p.data.places || [], dek: esc(p.data.description), ...(p.data.byline ? { byline: esc(p.data.byline) } : {})
+    scope: p.data.places || [], dek: esc(p.data.description), ...(p.data.byline ? { byline: esc(p.data.byline) } : {}), ...(p.data.archived ? { archived: true } : {})
   }))));
   // Whole days left at build time. site.js keeps it right after that.
   config.addShortcode("days", (to) => { const n = Math.round((Date.parse(to) - Date.parse(central(new Date()))) / 864e5); return n > 0 ? String(n) : n === 0 ? "Today" : "0"; });

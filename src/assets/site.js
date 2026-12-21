@@ -2,16 +2,6 @@
 (function () {
   var body = document.body;
   var page = body.getAttribute("data-page") || "";
-  var ELECTION = new Date("2026-11-03T07:00:00-06:00");
-  // Whole calendar days until Election Day, counted on Alabama's date (Central time), so Oct. 2 shows 32.
-  function daysToElection() {
-    var p = {};
-    try {
-      new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
-        .formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; });
-    } catch (e) { var n = new Date(); p = { year: n.getFullYear(), month: n.getMonth() + 1, day: n.getDate() }; }
-    return Math.round((Date.UTC(2026, 10, 3) - Date.UTC(p.year, p.month - 1, p.day)) / 86400000);
-  }
   // Whole calendar days until a given Alabama date (Central time). Month is 1-based.
   function daysTo(y, m, d) {
     var p = {};
@@ -146,7 +136,7 @@
       '<section class="help"><div class="wrap">' +
       "<h3>In crisis right now?</h3>" +
       '<span>Trevor Project <a href="tel:18664887386">1-866-488-7386</a></span>' +
-      '<span>988 Lifeline (general) <a href="tel:988">988</a></span>' +
+      '<span>988 Lifeline <a href="tel:988">988</a>, press 3 for LGBTQ+ youth</span>' +
       '<span>Trans Lifeline <a href="tel:8775658860">877-565-8860</a></span>' +
       '<span>LGBT National Hotline <a href="tel:18888434564">888-843-4564</a></span>' +
       "</div></section>" +
@@ -154,7 +144,7 @@
       "<div><p style=\"font:italic 400 1.3rem var(--serif);color:var(--ink);max-width:440px\">News, advocacy and plain-language guides for LGBTQ+ people across the South.</p>" +
       '<p class="updated">Based in Birmingham, Alabama. Nothing here is legal or medical advice. Headlines in The Latest link to outside outlets that queerham does not control.</p></div>' +
       '<div><strong>Read</strong><ul><li><a href="/pages/live">The Latest</a></li><li><a href="/pages/session-watch">Session Watch</a></li><li><a href="/pages/joy">LGBTQ+ Joy</a></li><li><a href="/pages/world">Wider world</a></li><li><a href="/blogs/news">Stories</a></li>' +
-      '<li><a href="/pages/states">State tracker</a></li><li><a href="/pages/federal">Federal tracker</a></li><li><a href="/pages/vote">2026 election archive</a></li></ul></div>' +
+      '<li><a href="/pages/states">State tracker</a></li><li><a href="/pages/federal">Federal tracker</a></li><li><a href="/pages/vote">2026 election results</a></li></ul></div>' +
       '<div><strong>About</strong><ul><li><a href="/pages/support">Support queerham</a></li><li><a href="/pages/about">About</a></li><li><a href="/blogs/news#share">Share your story</a></li><li><a href="/pages/about#standards">Editorial standards</a></li>' +
       '<li><a href="/pages/about#corrections">Corrections</a></li><li><a href="https://www.instagram.com/queer.ham/" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
       '</div><div class="footer-word" aria-hidden="true">queerham</div></div></div>';
@@ -172,7 +162,8 @@
   }
   var posts = window.QH_POSTS || [];
   var feat = document.getElementById("featured");
-  if (feat && posts.length) feat.innerHTML = card(posts[0], true) + '<div class="stack">' + posts.slice(1, 3).map(function (p) { return card(p); }).join("") + "</div>";
+  var front = posts.filter(function (p) { return !p.archived; });
+  if (feat && front.length) feat.innerHTML = card(front[0], true) + '<div class="stack">' + front.slice(1, 3).map(function (p) { return card(p); }).join("") + "</div>";
   var list = document.getElementById("post-list");
   if (list) {
     var limit = parseInt(list.getAttribute("data-limit") || "0", 10);
@@ -231,13 +222,7 @@
     var t = el.getAttribute("data-countdown-to").split("-");
     var d = daysTo(+t[0], +t[1], +t[2]); el.textContent = d > 0 ? d : d === 0 ? "Today" : "0";
   });
-  /* Countdown, timelines, checklists */
-  document.querySelectorAll('[data-count="election"]').forEach(function (el) {
-    el.setAttribute("data-count", Math.max(0, daysToElection()));
-  });
-  document.querySelectorAll("[data-countdown]").forEach(function (el) {
-    var d = daysToElection(); el.textContent = d > 0 ? d : d === 0 ? "Today" : "0";
-  });
+  /* Timelines, checklists */
   document.querySelectorAll(".timeline").forEach(function (tl) {
     var now = new Date(), nextSet = false;
     tl.querySelectorAll("li[data-date]").forEach(function (li) {

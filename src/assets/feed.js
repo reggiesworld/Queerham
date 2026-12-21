@@ -255,9 +255,7 @@
     { title: "Federal court rules against voluntary \"X\" gender markers because they could out nonbinary people", link: "https://www.lgbtqnation.com/2026/09/federal-court-rules-against-voluntary-x-gender-markers-because-they-could-out-nonbinary-people/", source: "LGBTQ Nation", sourceId: "lgbtqnation", date: "2026-09-28T15:30:00Z" },
     { title: "The Ohio Democratic Party is silencing its Pride caucus over criticism of a \"transgender ideology\" ad", link: "https://www.erininthemorning.com/p/the-ohio-democratic-party-is-silencing", source: "Erin in the Morning", sourceId: "erin", date: "2026-09-24T22:54:07Z" },
     { title: "\"We're not going away\": Texas town's Pride festival vows to fight after council attempts to block it", link: "https://www.erininthemorning.com/p/were-not-going-away-texas-towns-pride", source: "Erin in the Morning", sourceId: "erin", date: "2026-09-22T13:34:42Z" },
-    { title: "VA Gov. Spanberger kills Youngkin-era rule that would have banned trans students from bathrooms", link: "https://www.erininthemorning.com/p/va-gov-spanberger-kills-youngkin", source: "Erin in the Morning", sourceId: "erin", date: "2026-09-16T17:57:54Z" },
-    { title: "Alabama absentee voting deadlines for 2026 General Election", link: "https://www.alreporter.com/2026/09/10/alabama-absentee-voting-deadlines-for-2026-general-election/", source: "Alabama Political Reporter", sourceId: "alreporter", date: "2026-09-10T15:00:00Z" },
-    { title: "Alabamians to vote on four statewide constitutional amendments in November", link: "https://alabamareflector.com/2026/08/05/alabamians-to-vote-on-four-statewide-constitutional-amendments-in-november/", source: "Alabama Reflector", sourceId: "alreflector", date: "2026-08-05T15:00:00Z" }
+    { title: "VA Gov. Spanberger kills Youngkin-era rule that would have banned trans students from bathrooms", link: "https://www.erininthemorning.com/p/va-gov-spanberger-kills-youngkin", source: "Erin in the Morning", sourceId: "erin", date: "2026-09-16T17:57:54Z" }
   ];
 
   window.QHFeed = {
