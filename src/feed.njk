@@ -1,0 +1,15 @@
+---
+permalink: /blogs/news.atom
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>queerham</title>
+  <id>{{ site.url }}/blogs/news</id>
+  <link href="{{ site.url }}/blogs/news"/>
+  <link rel="self" href="{{ site.url }}/blogs/news.atom"/>
+  <updated>{{ collections.stories[0].date | isoTime }}</updated>
+  <author><name>queerham</name></author>
+{%- for p in collections.stories %}
+  <entry><title>{{ p.data.title }}</title><id>{{ site.url }}{{ p.url | clean }}</id><link href="{{ site.url }}{{ p.url | clean }}"/><published>{{ p.date | isoTime }}</published><updated>{{ (p.data.updated or p.date) | isoTime }}</updated><summary>{{ p.data.description }}</summary></entry>
+{%- endfor %}
+</feed>

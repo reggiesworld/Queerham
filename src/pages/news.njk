@@ -1,0 +1,62 @@
+---
+layout: "base.njk"
+permalink: "/blogs/news.html"
+address: "/blogs/news"
+page_id: "news"
+title: "Stories | queerham"
+og_title: "Stories | queerham"
+description: "Labeled news, explainers and opinion on LGBTQ+ rights in the Southeast and federally."
+scripts: ["support", "feed", "site"]
+---
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Everything published</div>
+      <h1>Stories</h1>
+      <p class="lede">Our reporting and explainers, plus Your Voices: first-person stories from LGBTQ+ Southerners. <a href="#share">Share yours</a>.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="filters" id="filters" role="group" aria-label="Filter posts">
+        <button class="chip" type="button" data-group="type" data-value="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-group="type" data-value="news" aria-pressed="false">News</button>
+        <button class="chip" type="button" data-group="type" data-value="explainer" aria-pressed="false">Explainers</button>
+        <button class="chip" type="button" data-group="type" data-value="take" aria-pressed="false">Perspective</button>
+        <button class="chip" type="button" data-group="type" data-value="voices" aria-pressed="false">Your Voices</button>
+      </div>
+      <div class="filters" id="filters-scope-wrap">
+        <!-- scope chips share the same handler through the #filters container below -->
+      </div>
+      <div class="grid" id="post-list"></div>
+      <p class="meta" id="empty" style="display:none">Nothing matches that filter yet.</p>
+
+      <section class="share" id="share" aria-labelledby="share-h">
+        <div>
+          <div class="kicker">Your Voices</div>
+          <h2 id="share-h">Share your story</h2>
+          <p>What is it like to be LGBTQ+ where you live right now? The wins, the fear, the family dinners, the small-town Pride, the law that changed your plans. We want to hear it in your words.</p>
+          <ul class="rules">
+            <li><strong>You choose your name.</strong> Publish under your first name, initials, a pen name or anonymously. Your email is never published.</li>
+            <li><strong>Nothing goes up automatically.</strong> We read every story, may edit for length and clarity, and email you before anything is published.</li>
+            <li><strong>Your story, your experience.</strong> If you mention a law or a named person, we check the facts first.</li>
+            <li><strong>Be safe.</strong> Leave out details that could identify you, your workplace or your family if that would put you at risk.</li>
+          </ul>
+        </div>
+        <form class="story-form" id="story-form" action="/api/story" method="post">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div class="row">
+            <label class="f">Name to publish<input type="text" name="name" required maxlength="60" placeholder="Jordan, J.T., or Anonymous"></label>
+            <label class="f">Your email <small>Never published</small><input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <div class="row">
+            <label class="f">City or town <small>Optional</small><input type="text" name="city" maxlength="60"></label>
+            <label class="f">State<select name="state" required><option value="">Choose</option><option>Alabama</option><option>Georgia</option><option>Florida</option><option>Tennessee</option><option>Mississippi</option><option>South Carolina</option><option>North Carolina</option><option>Louisiana</option><option>Kentucky</option><option>Texas</option><option>Arkansas</option><option>Virginia</option><option>West Virginia</option><option>Oklahoma</option><option>Somewhere else</option></select></label>
+          </div>
+          <label class="f">Headline <small>Optional. We can write one.</small><input type="text" name="headline" maxlength="120"></label>
+          <label class="f">Your story <small id="story-count">0 words</small><textarea name="story" required placeholder="Start anywhere. 300 to 1,200 words is a good length."></textarea></label>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required><span>This is my own story. queerham may edit and publish it under the name above, and I can ask for it to be taken down at any time.</span></label>
+          <div class="foot"><button class="btn" type="submit">Send my story</button><span id="story-msg" role="status" aria-live="polite"></span></div>
+        </form>
+      </section>
+    </div>
+  </section>

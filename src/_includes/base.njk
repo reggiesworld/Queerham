@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+{%- set canonical = site.url + (address or (page.url | clean)) %}
+{%- set ogTitle = og_title or title %}
+<title>{{ title }}{% if type %} | queerham{% endif %}</title>
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="queerham stories" href="/blogs/news.atom">
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="{% if type %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="queerham">
+<meta property="og:title" content="{{ ogTitle }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.url }}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="queerham. The South, read.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ogTitle }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ site.url }}/assets/og.png">
+{%- if page_id == "home" %}
+{% include "org.njk" %}
+{%- endif %}
+{%- if type %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": {{ title | json | safe }}, "description": {{ description | json | safe }}, "datePublished": "{{ date | isoDay }}", "dateModified": "{{ (updated or date) | isoDay }}", "author": {"@type": "Organization", "name": "queerham"}, "publisher": {"@type": "NewsMediaOrganization", "name": "queerham", "logo": {"@type": "ImageObject", "url": "{{ site.url }}/assets/icon-192.png"}}, "image": "{{ site.url }}/assets/og.png", "mainEntityOfPage": "{{ canonical }}"}</script>
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | bust }}">
+</head>
+<body data-page="{% if type %}news{% else %}{{ page_id }}{% endif %}"{% if type %} data-article{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<div id="ticker"></div>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer id="site-footer"></footer>
+<script>window.QH_POSTS = {{ collections.stories | postList | safe }};</script>
+{%- if page_id == "news" %}
+<script src="{{ '/assets/stories-page.js' | bust }}"></script>
+{%- endif %}
+{%- for s in (scripts or ["feed", "site"]) %}
+<script src="{{ ('/assets/' + s + '.js') | bust }}"></script>
+{%- if s == "support" and page_id == "support" %}
+<script src="{{ '/assets/support-page.js' | bust }}"></script>
+{%- endif %}
+{%- endfor %}
+</body>
+</html>

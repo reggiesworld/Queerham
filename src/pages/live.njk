@@ -1,0 +1,24 @@
+---
+layout: "base.njk"
+permalink: "/pages/live.html"
+address: "/pages/live"
+page_id: "live"
+title: "The Latest | queerham"
+og_title: "The Latest | queerham"
+description: "An automatically updated feed of news that affects LGBTQ+ people in the South and nationally, filterable by state and topic."
+scripts: ["feed", "site"]
+---
+  <section class="hero">
+    <div class="hero-orb" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="kicker" data-feed-status><span class="dot"></span>Loading</div>
+      <h1>The Latest</h1>
+      <p class="lede">Every headline we can find about LGBTQ+ life, rights and safety in the South and in Washington, newest first. It refreshes on its own every few minutes. Every headline links to the outlet that reported it. <a href="/pages/about#sources">See who they are and who pays for them</a>.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap feed-layout">
+      <aside class="feed-side" id="feed-side" aria-label="Filter the feed"></aside>
+      <div class="feed-list" id="feed" data-feed="queer" data-full data-side="feed-side" aria-live="polite"></div>
+    </div>
+  </section>

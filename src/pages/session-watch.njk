@@ -1,0 +1,104 @@
+---
+layout: "base.njk"
+permalink: "/pages/session-watch.html"
+address: "/pages/session-watch"
+page_id: "session-watch"
+title: "Session Watch | queerham"
+og_title: "Session Watch | queerham"
+description: "Every 2027 Alabama bill that touches LGBTQ+ life, tracked from filing to signature: what it would do, who it affects and when to speak up."
+scripts: ["feed", "site"]
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Alabama Legislature &middot; 2027 session</div>
+      <h1>Session Watch</h1>
+      <p class="lede">Every bill in Montgomery that touches LGBTQ+ life, tracked from filing to signature. What it would do, who it affects and when to speak up, in plain language.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://alison.legislature.state.al.us/" target="_blank" rel="noopener">Find my legislator</a>
+        <a class="btn ghost" href="/pages/protect">Protect yourself</a>
+      </div>
+    </div>
+    <div class="count-card">
+      <div class="kicker">Days until the session convenes</div>
+      <div class="countdown" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Key dates</h2>
+    <ol class="timeline">
+      <li data-date="2026-12-01T00:00:00-06:00"><span class="date">Tue, Dec. 1</span><span>Prefiling opens. Bills start showing up here as they are filed.</span></li>
+      <li data-date="2027-01-12T00:00:00-06:00"><span class="date">Tue, Jan. 12</span><span>Organizational session for the newly elected Legislature.</span></li>
+      <li data-date="2027-02-02T00:00:00-06:00"><span class="date">Tue, Feb. 2</span><span><strong>Regular session convenes.</strong> Lawmakers get 30 meeting days within 105 calendar days.</span></li>
+      <li data-date="2027-05-13T00:00:00-05:00"><span class="date">Thu, May 13</span><span>Latest expected end of session.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="section-head"><h2>Bills to watch</h2><span class="meta">Updated through the session</span></div>
+    <div class="callout info">
+      <p><strong>No 2027 bills are filed yet.</strong> Prefiling opens Dec. 1. Until then, these are the issues that have come back in recent sessions and are likely to return.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Issue</th><th>Where it stands</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gender identity in classrooms</strong></td><td>Alabama limits classroom talk about gender identity in grades K-5. Bills to extend that to every grade have been filed in recent sessions.</td><td><span class="status amber">Watching</span></td></tr>
+          <tr><td><strong>Library and obscenity rules</strong></td><td>A 2025 bill would have added "gender-oriented conduct" to state obscenity law, which advocates said targets LGBTQ+ books in public libraries.</td><td><span class="status amber">Watching</span></td></tr>
+          <tr><td><strong>Legal definitions of sex</strong></td><td>A 2025 law writes definitions of male and female into state code. Watch for bills that build on it.</td><td><span class="status gray">In law since 2025</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta" style="margin-top:10px">Status key: <span class="status amber">Watching</span> expected or filed, <span class="status red">Moving</span> passed a committee or chamber, <span class="status green">Stopped</span> failed or withdrawn, <span class="status gray">Law</span> signed.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="section-head"><h2>Session coverage</h2><a class="link-arrow" href="/blogs/news">All stories &rarr;</a></div>
+    {%- set found = collections.stories | withScope("Legislature") %}
+    {%- if found.length %}
+    <ul class="al-help">
+      {%- for a in found %}
+      <li><a href="{{ a.url | clean }}">{{ a.data.title }}</a> <span>{{ a.date | apDate }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="meta">Our session stories will land here once lawmakers start filing bills.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>How to weigh in</h2>
+    <ol>
+      <li><strong>Know who represents you.</strong> Look up your state senator and representative with <a href="https://alison.legislature.state.al.us/" target="_blank" rel="noopener">Find My Legislator</a> and save their office numbers.</li>
+      <li><strong>Call before the committee vote.</strong> Most bills are shaped or stopped in committee. We flag hearings here as they are scheduled.</li>
+      <li><strong>Keep it short and local.</strong> Say where you live, which bill, and how it would affect you or your family.</li>
+      <li><strong>Watch it live.</strong> House and Senate sessions and many committee meetings stream on the Legislature's website.</li>
+      <li><strong>Do it together.</strong> <a href="https://alabamaequality.org/" target="_blank" rel="noopener">Alabama Equality</a> organizes advocacy days and action alerts during session.</li>
+    </ol>
+    <p class="meta">Federal bills, executive orders and court cases are on the <a href="/pages/federal">Federal tracker</a>.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <div class="sources" style="border:0;margin:0;padding:0">
+      <strong>Sources</strong>
+      <ol>
+        <li><a href="https://alison.legislature.state.al.us/" target="_blank" rel="noopener">Alabama Legislature: 2027 Regular Session convenes Feb. 2, 2027</a></li>
+        <li><a href="https://www.multistate.us/resources/2027-legislative-session-dates" target="_blank" rel="noopener">MultiState: 2027 session dates, prefiling and organizational session</a></li>
+        <li><a href="https://alabamareflector.com/2025/10/23/alabama-representative-refiles-bill-to-expand-state-dont-say-gay-law/" target="_blank" rel="noopener">Alabama Reflector: bill to expand classroom limits refiled</a></li>
+        <li><a href="https://glaad.org/lgbtq-alabamians-and-our-history-will-not-be-erased/" target="_blank" rel="noopener">GLAAD: Alabama library and classroom bills</a></li>
+        <li><a href="https://www.wvtm13.com/article/ivey-signs-what-woman-bill-male-female-law/63788873" target="_blank" rel="noopener">WVTM 13: Ivey signs "What is a Woman?" bill</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
