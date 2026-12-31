@@ -58,7 +58,7 @@
       '<nav class="nav" id="nav" aria-label="Main">' + links.map(function (l) {
         return '<a href="' + l[0] + '"' + (page === l[2] ? ' aria-current="page"' : "") + ">" + l[1] + "</a>";
       }).join("") + '<button class="nav-theme" type="button" id="nav-theme"></button></nav>' +
-      '<div class="tools"><span class="upd" data-feed-updated></span>' +
+      '<div class="tools"><span class="upd" data-feed-updated></span><span class="read-pct" id="read-pct" aria-label="How far down the page you have read">0%</span>' +
       '<button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode"></button>' +
       '<a class="support-pill" href="/pages/support">Support $3/mo</a>' +
       '<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>' +
@@ -100,7 +100,9 @@
   var lastY = window.scrollY, ticking = false, velocity = 0;
   function onScroll() {
     var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    pb.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+    var f = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
+    pb.style.transform = "scaleX(" + f + ")";
+    var rpct = document.getElementById("read-pct"); if (rpct) rpct.textContent = Math.round(f * 100) + "%";
     velocity = y - lastY; lastY = y; ticking = false;
   }
   window.addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
@@ -129,9 +131,9 @@
   if (footer) {
     var band = page === "support" || page === "thanks" ? "" :
       '<section class="support-band"><div class="wrap"><div><div class="kicker">Reader supported</div>' +
-      '<h2>Keep queerham <em>free</em> for everyone.</h2>' +
+      '<h2>Keep queerham free for everyone.</h2>' +
       '<p>No ads, no paywall, no national outlets. Just independent news for LGBTQ+ Southerners. $3 a month keeps it that way.</p></div>' +
-      '<a class="btn" href="/pages/support">Support for $3/month <span class="arr">&rarr;</span></a></div></section>';
+      '<a class="btn" href="/pages/support">Support for $3/month</a></div></section>';
     footer.innerHTML = band +
       '<section class="help"><div class="wrap">' +
       "<h3>In crisis right now?</h3>" +
@@ -168,7 +170,7 @@
   if (list) {
     var limit = parseInt(list.getAttribute("data-limit") || "0", 10);
     var items = limit ? posts.slice(0, limit) : posts;
-    list.innerHTML = items.length ? items.map(function (p) { return card(p); }).join("") : '<p class="meta">No posts yet.</p>';
+    list.innerHTML = items.length ? items.map(function (p) { return card(p); }).join("") : '<p class="meta">Nothing published in this section yet.</p>';
   }
   var filters = document.getElementById("filters");
   if (filters && list) {
@@ -228,6 +230,9 @@
     tl.querySelectorAll("li[data-date]").forEach(function (li) {
       var d = new Date(li.getAttribute("data-date"));
       if (d < now) li.classList.add("past"); else if (!nextSet) { li.classList.add("next"); nextSet = true; }
+      var bd = li.querySelector(".badge:not([data-keep])");
+      if (bd && li.classList.contains("past")) { bd.textContent = "Done"; bd.className = "badge done"; }
+      else if (bd && li.classList.contains("next")) { bd.textContent = "Next"; bd.className = "badge next"; }
     });
   });
   document.querySelectorAll(".checklist[data-key]").forEach(function (cl) {
@@ -245,7 +250,7 @@
   if (srcBox && body.hasAttribute("data-article")) {
     srcBox.insertAdjacentHTML("afterend",
       '<aside class="support-note"><p><strong>This story is free, and it always will be.</strong> queerham is independent and reader supported. If it helped you, chip in $3 a month so the next one can happen.</p>' +
-      '<a class="btn" href="/pages/support">Support queerham <span class="arr">&rarr;</span></a></aside>');
+      '<a class="btn" href="/pages/support">Support queerham</a></aside>');
   }
 
   /* Reading progress on articles */
@@ -254,7 +259,7 @@
     var rp = document.createElement("div"); rp.className = "read-progress"; body.appendChild(rp);
     window.addEventListener("scroll", function () {
       var r = art.getBoundingClientRect(), tot = r.height - innerHeight;
-      rp.style.width = Math.min(100, Math.max(0, (-r.top / (tot > 0 ? tot : 1)) * 100)) + "%";
+      rp.style.transform = "scaleX(" + Math.min(1, Math.max(0, -r.top / (tot > 0 ? tot : 1))) + ")";
     }, { passive: true });
   }
 
@@ -355,7 +360,7 @@
     return '<a class="story' + (lead ? " lead" : "") + '" href="' + esc(i.link) + '" target="_blank" rel="noopener" data-cursor="Read" data-link="' + esc(i.link) + '">' +
       '<div class="time"><b>' + ago(i.date) + "</b>" + clock(i.date) + "</div>" +
       "<div><div class=\"src\">" + fav + esc(i.source) + (ADVOCACY[i.source] ? ' <span class="adv" title="An advocacy outlet. See our sources page.">Advocacy</span>' : "") + (lead ? " / " + ago(i.date) : "") + "</div><h3>" + esc(i.title) + "</h3><div>" + tags + "</div></div>" +
-      '<span class="go" aria-hidden="true">&rarr;</span></a>';
+      '<span class="go" aria-hidden="true"></span></a>';
   }
   function tileHTML(i) {
     return '<a class="card tile" href="' + esc(i.link) + '" target="_blank" rel="noopener" data-cursor="Read">' +
@@ -477,7 +482,7 @@
     var c = pre.querySelector(".count"), b = pre.querySelector(".bar"), n = 0;
     var iv = setInterval(function () {
       n = Math.min(100, n + Math.ceil(Math.random() * 14));
-      c.textContent = n + "%"; b.style.width = n + "%";
+      c.textContent = n + "%"; b.style.transform = "scaleX(" + n / 100 + ")";
       if (n >= 100) { clearInterval(iv); setTimeout(function () { pre.classList.add("done"); ready(); setTimeout(function () { pre.remove(); }, 1100); }, 250); }
     }, 70);
   } else {
@@ -486,7 +491,7 @@
   }
 
   /* Boot */
-  function boot() { initCursor(); reveal(); observeCounts(); initFeed(); onScroll(); }
+  function boot() { reveal(); observeCounts(); initFeed(); onScroll(); }
   if (window.QHFeed) boot();
   else {
     var s = document.createElement("script");

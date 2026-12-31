@@ -3,12 +3,12 @@ layout: base.njk
 ---
   <article class="article">
     <div class="wrap narrow">
-      <a class="back" href="/blogs/news">&larr; Stories</a>
+      <a class="back" href="/blogs/news">All stories</a>
       <header>
         <span class="label {{ type }}">{{ type | typeName }}</span>
         <h1 style="margin-top:12px">{{ title }}</h1>
         <p class="dek">{{ description }}</p>
-        <p class="meta">{% if type == "voices" %}By {% endif %}<span class="byline">{{ byline or "queerham" }}</span> &middot; {{ date | apDate }}{% if places.length %} &middot; {{ places | join(", ") }}{% endif %}</p>
+        <p class="meta">{% if type == "voices" %}By {% endif %}<span class="byline">{{ byline or "queerham" }}</span><br><time datetime="{{ date | isoDay }}">{{ date | apDate }}</time>{% if places.length %} <span class="places">/ {{ places | join(", ") }}</span>{% endif %}</p>
       </header>
 {{ content | safe }}
     </div>
