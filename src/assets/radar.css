@@ -240,3 +240,5 @@ table td { border-bottom: var(--line-thin) solid var(--rule); }
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
   .btn:hover, .card:hover, .dir-card:hover, .chip-link:active { transform: none; }
 }
+@media (min-width: 1061px) { .nav { gap: 4px 18px; flex-wrap: nowrap; } .nav a { font-size: .8125rem; white-space: nowrap; } }
+@media (min-width: 1061px) and (max-width: 1280px) { .nav { gap: 4px 12px; } .nav a { font-size: .75rem; } .read-pct { display: none; } }
