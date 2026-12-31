@@ -13,73 +13,83 @@ scripts: ["feed", "site"]
   <div class="count">0%</div><div class="bar"></div>
 </div>
   <h1 class="sr-only">queerham: LGBTQ+ news, politics, legislative tracking and how-to guides for Alabama and the South</h1>
-  <section class="wrap al-band" aria-labelledby="al-h">
-    <div class="al-head">
-      <div><div class="al-kicker">Home base</div><h2 id="al-h">Alabama</h2></div>
-      <a class="link-arrow" href="/pages/states#alabama">What is law in Alabama now &rarr;</a>
-    </div>
-    <div class="al-grid">
-      <div class="al-col">
-        <div class="col-head"><span>Alabama headlines</span><a href="/pages/live">All &rarr;</a></div>
-        <div class="feed-list" data-feed="alabama" data-limit="5" data-empty="No new Alabama headlines in the last few days. The tracker has what is in effect now."></div>
+
+  <section class="wrap pw-hero">
+    <div class="eyebrow">Independent LGBTQ+ news for Alabama and the South</div>
+    <h2>What is happening, what it means, and <em>what to do.</em></h2>
+  </section>
+
+  <div class="wrap quilt">
+
+    <section class="patch cream q-lead" aria-labelledby="lead-h">
+      <span class="tag-label">Today's read</span>
+      <h2 id="lead-h" class="sr-only">Stories</h2>
+      <div class="feature" id="featured"></div>
+      <p style="margin:18px 0 0"><a class="link-arrow" href="/blogs/news">All stories &rarr;</a></p>
+    </section>
+
+    <section class="patch clay q-session" aria-labelledby="sw-h">
+      <span class="tag-label">Session Watch</span>
+      <div>
+        <h2 id="sw-h" class="sr-only">Session Watch</h2>
+        <div class="num" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</div>
+        <div class="when">days until Montgomery is back in session. Tue, Feb. 2.</div>
+        <p>Know what is filed before it is law. We track the Alabama bills that touch LGBTQ+ life.</p>
       </div>
-      <div class="al-col">
-        <div class="col-head"><span>2027 session</span><a href="/pages/session-watch">Session Watch &rarr;</a></div>
-        <div class="al-count"><span class="big-num" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</span><span><strong>days until the Legislature convenes</strong> on Tue, Feb. 2. Lawmakers are already allowed to file bills. We track the ones that touch LGBTQ+ life.</span></div>
-        <p class="meta" style="margin:8px 0 0"><a href="/pages/protect">Get ready before session</a> / <a href="/blogs/news/what-changed-going-into-2027">What changed this fall</a></p>
-        <div class="col-head" style="margin-top:18px"><span>Local help</span></div>
+      <a class="btn" href="/pages/session-watch">Watch the bills <span class="arr">&rarr;</span></a>
+    </section>
+
+    <section class="patch kudzu q-al" aria-labelledby="al-h">
+      <span class="tag-label">Home base</span>
+      <div class="patch-head"><h2 id="al-h">Alabama</h2><a href="/pages/states#alabama">What is law &rarr;</a></div>
+      <div class="feed-list" data-feed="alabama" data-limit="4" data-empty="No new Alabama headlines in the last few days. The tracker has what is in effect now."></div>
+      <div class="sub">Local help</div>
         <ul class="al-help">
           <li><a href="https://alabamaequality.org/" target="_blank" rel="noopener">Alabama Equality</a> <span>statewide advocacy</span></li>
           <li><a href="https://www.magiccityacceptancecenter.org/" target="_blank" rel="noopener">Magic City Acceptance Center</a> <span>youth, Birmingham</span></li>
           <li><a href="/pages/protect#families">PFLAG Birmingham</a> <span>families, 2nd Tuesdays, plus online groups</span></li>
         </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap front">
-    <div class="col">
-      <div class="col-head"><span>The Latest</span><a href="/pages/live" data-feed-status>Loading</a></div>
+    <section class="patch cream q-latest" aria-labelledby="latest-h">
+      <span class="tag-label">The Latest</span>
+      <div class="patch-head"><h2 id="latest-h">Across the South</h2><a href="/pages/live" data-feed-status>Loading</a></div>
+      <p class="patch-dek">Every headline from independent and community newsrooms. Never the national networks.</p>
       <div class="feed-list lead-list" data-feed="queer" data-limit="5" data-lead data-lead-south data-skip-region="Alabama"></div>
       <p style="margin:12px 0 0"><a class="link-arrow" href="/pages/live">All headlines &rarr;</a></p>
-    </div>
-    <div class="col">
-      <div class="col-head joy"><span>LGBTQ+ Joy</span><a href="/pages/joy">More &rarr;</a></div>
-      <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="4"></div>
-    </div>
-    <div class="col">
-      <div class="col-head world"><span>Wider World</span><a href="/pages/world">More &rarr;</a></div>
-      <div class="feed-list" data-feed="world" data-limit="4"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block">
-    <div class="wrap narrow">
-      <div class="callout info">
-        <div class="kicker">Your Voices</div>
-        <h2 style="margin:0 0 8px">What does LGBTQ+ life in the South look like for you?</h2>
-        <p>The wins, the weird, the everyday. Tell us your story and we may publish it, with the byline you choose.</p>
-        <div class="btn-row"><a class="btn" href="/blogs/news#share">Share your story <span class="arr">&rarr;</span></a></div>
-      </div>
-    </div>
-  </section>
+    <section class="patch tea q-joy" aria-labelledby="joy-h">
+      <span class="tag-label">LGBTQ+ Joy</span>
+      <div class="patch-head"><h2 id="joy-h">The good stuff</h2><a href="/pages/joy">More &rarr;</a></div>
+      <p class="patch-dek">Wins, firsts and reasons to text the group chat.</p>
+      <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
+    </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="section-head"><h2>Stories</h2><a class="link-arrow" href="/blogs/news">All stories &rarr;</a></div>
-      <div class="feature" id="featured"></div>
-    </div>
-  </section>
+    <section class="patch denim q-world" aria-labelledby="world-h">
+      <span class="tag-label">Wider World</span>
+      <div class="patch-head"><h2 id="world-h">Everybody's news</h2><a href="/pages/world">More &rarr;</a></div>
+      <p class="patch-dek">Climate, AI, health care, justice. What hits everybody hits us too.</p>
+      <div class="feed-list" data-feed="world" data-limit="3"></div>
+    </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="section-head"><h2>Guides</h2><span class="meta">Trackers and how-tos</span></div>
-      <div class="hscroll">
-        <article class="card guide-card"><div class="idx">01</div><h3><a href="/pages/states">State by state</a></h3><p>What is law now in Alabama and across the South, and what to watch in 2027.</p></article>
-        <article class="card guide-card"><div class="idx">02</div><h3><a href="/pages/federal">Federal</a></h3><p>Executive orders, agency rules and Supreme Court cases, and where each stands in court.</p></article>
-        <article class="card guide-card"><div class="idx">03</div><h3><a href="/pages/protect">Protect yourself</a></h3><p>Checklists for couples, parents, trans folks and everyone: documents, privacy, legal help.</p></article>
-        <article class="card guide-card"><div class="idx">04</div><h3><a href="/pages/session-watch">Session Watch</a></h3><p>Every 2027 bill in Montgomery that touches LGBTQ+ life, tracked from filing to signature.</p></article>
-        <article class="card guide-card"><div class="idx">05</div><h3><a href="/pages/about#standards">Our standards</a></h3><p>How we separate news from opinion, and how we fix mistakes in public.</p></article>
-      </div>
+    <section class="patch pink q-voices" aria-labelledby="voices-h">
+      <span class="tag-label">Your Voices</span>
+      <h2 id="voices-h" class="sr-only">Your Voices</h2>
+      <h3>What does LGBTQ+ life in the South look like for you?</h3>
+      <p>The wins, the weird, the everyday. Tell it your way and we may publish it, under the name you choose.</p>
+      <div class="btn-row"><a class="btn" href="/blogs/news#share">Share your story <span class="arr">&rarr;</span></a></div>
+    </section>
+
+  </div>
+
+  <section class="wrap" aria-labelledby="guides-h">
+    <div class="section-head"><h2 id="guides-h">Keep these close</h2><span class="meta">Trackers and how-tos</span></div>
+    <div class="swatches">
+      <a class="swatch" href="/pages/states"><span class="idx">01</span><h3>State by state</h3><p>What is law now in Alabama and across the South, and what to watch in 2027.</p><span class="go">Open &rarr;</span></a>
+      <a class="swatch" href="/pages/federal"><span class="idx">02</span><h3>Federal</h3><p>Executive orders, agency rules and Supreme Court cases, and where each stands.</p><span class="go">Open &rarr;</span></a>
+      <a class="swatch" href="/pages/protect"><span class="idx">03</span><h3>Protect yourself</h3><p>Checklists for couples, parents, trans folks and everyone: documents, privacy, legal help.</p><span class="go">Open &rarr;</span></a>
+      <a class="swatch" href="/pages/session-watch"><span class="idx">04</span><h3>Session Watch</h3><p>The 2027 bills in Montgomery that touch LGBTQ+ life, from filing to signature.</p><span class="go">Open &rarr;</span></a>
+      <a class="swatch" href="/pages/about#standards"><span class="idx">05</span><h3>Our standards</h3><p>How we separate news from opinion, and how we fix mistakes in public.</p><span class="go">Open &rarr;</span></a>
     </div>
   </section>

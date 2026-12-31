@@ -147,7 +147,7 @@
       '<li><a href="/pages/states">State tracker</a></li><li><a href="/pages/federal">Federal tracker</a></li><li><a href="/pages/vote">2026 election results</a></li></ul></div>' +
       '<div><strong>About</strong><ul><li><a href="/pages/support">Support queerham</a></li><li><a href="/pages/about">About</a></li><li><a href="/blogs/news#share">Share your story</a></li><li><a href="/pages/about#standards">Editorial standards</a></li>' +
       '<li><a href="/pages/about#corrections">Corrections</a></li><li><a href="https://www.instagram.com/queer.ham/" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
-      '</div><div class="footer-word" aria-hidden="true">queerham</div></div></div>';
+      '</div><div class="footer-word" aria-hidden="true">queerham</div><p class="pieced">Pieced together in Birmingham, Alabama.</p></div></div>';
   }
 
   /* Posts (original stories) */
