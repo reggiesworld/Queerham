@@ -242,3 +242,7 @@ table td { border-bottom: var(--line-thin) solid var(--rule); }
 }
 @media (min-width: 1061px) { .nav { gap: 4px 18px; flex-wrap: nowrap; } .nav a { font-size: .8125rem; white-space: nowrap; } }
 @media (min-width: 1061px) and (max-width: 1280px) { .nav { gap: 4px 12px; } .nav a { font-size: .75rem; } .read-pct { display: none; } }
+.mini-logo { flex-shrink: 0; overflow: visible; width: auto !important; }
+.dateline { gap: 20px; }
+@media (min-width: 1061px) { .nav { min-width: 0; } .nav a { font-size: .78rem; } }
+@media (min-width: 1061px) and (max-width: 1480px) { .nav { gap: 4px 12px; } .nav a { font-size: .72rem; } .read-pct { display: none; } }
