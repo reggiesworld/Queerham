@@ -112,7 +112,7 @@ a:active, button:active { color: var(--accent); }
 
 /* Lead story */
 .fp-lead .feature { display: block; }
-.fp-lead .card { border: 0; padding: 0; background: none; box-shadow: none; }
+.fp-lead .card, .fp-lead .feature .card.big { border: 0 !important; padding: 0; background: none; box-shadow: none; }
 .fp-lead .card.big h3 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); line-height: 1.02; font-weight: 600; font-variation-settings: "opsz" 72; letter-spacing: -0.02em; margin: 8px 0 12px; }
 .fp-lead .card.big p { font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
 .fp-lead .stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 24px; padding-top: 24px; border-top: var(--hair) solid var(--rule); }
