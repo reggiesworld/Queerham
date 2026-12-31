@@ -191,3 +191,4 @@ summary { font-family: var(--display) !important; font-weight: 800; font-stretch
 /* Preloader in flag stripes */
 .preloader .bar { background: var(--flag) !important; }
 .card .label, .label { width: fit-content; max-width: max-content; display: inline-block; margin-bottom: 10px; }
+.support-band h2 em { color: #ffe08a !important; -webkit-text-fill-color: #ffe08a !important; -webkit-text-stroke: 0 !important; background: none !important; }
