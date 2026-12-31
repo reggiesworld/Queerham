@@ -1,72 +1,51 @@
-# Design: queerham
+# Design: queerham (Radar edition)
 
-The locked system. Every page reads this first and shares it. Change it on purpose; this file is the rule. Tokens live in `src/assets/editorial.css`, which loads after `style.css` and is the source of truth.
+The locked system. Every page reads it and shares it. Tokens live in `src/assets/radar.css`, loaded after `style.css`.
 
 ## System
 
-- Genre: editorial. A civic newsroom with a Southern voice: ProPublica and The Texas Tribune for authority, The Bitter Southerner for warmth.
-- Concept: **The Desk.** queerham reads like an independent paper's front page with a live legislative desk beside it. Broadsheet hairlines do the separating; color is reserved for meaning.
-- Signature: the Session Watch desk. A tabular monospace countdown, a dated calendar with status badges, set beside the lead story on the first screen.
-- Theme: custom, locked by the art direction brief in `CLAUDE.md` (brief wins: the paper and clay palette and the 01 to 05 guide numerals are requested, not defaults).
+- Concept: Modern Southern Zine + Civic Radar. A Birmingham alt-weekly that also runs the state's sharpest legislative tracker.
+- Signature: the Session Watch card in the split hero, a hard-bordered module with an offset shadow, live countdown and status filters.
+- Brief-locked choices (kept on purpose, scanners told to ignore): ink with one chartreuse accent, uppercase monospace tags, 01 to 05 indices, arrow on the primary action.
 
 ## Tokens
 
 ```css
 :root {
-  --paper: #F7F5F0;   /* archival newsprint, the page */
-  --paper-2: #EFEBE2; /* culture and community surface shift */
-  --paper-3: #E6EEE9; /* pine wash: LGBTQ+ Joy, local help */
-  --ink: #141413;     /* all type */
-  --ink-2: #3B3A36;   /* decks and secondary copy */
-  --muted: #625F58;   /* meta, timestamps (AA on paper) */
-  --rule: #D8D3C8;    /* 1px hairlines */
-  --rule-strong: #141413;
-  --clay: #C84B31;    /* Session Watch and urgent legislative alerts only */
-  --clay-ink: #9C3520;/* clay text on paper (AA) */
-  --pine: #1E4D3B;    /* LGBTQ+ Joy and community resources */
-  --accent: var(--clay-ink); /* links, focus, the one action color */
-  --focus: #1F4FD1;   /* focus ring: cobalt, never confused with status */
-  --font-display: "Newsreader", Georgia, serif;
-  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --font-mark: "Gilbert";  /* the wordmark only */
-  --hair: 1px;  --radius: 0;  --shadow: none;
+  --bone: #F4F1EA; --bone-2: #EAE5D9; --ink: #111111; --ink-2: #3A3833; --muted: #5E5A52;
+  --vermilion: #E63926; --vermilion-ink: #B3261A; --chartreuse: #C8F135;
+  --line: 2px; --line-thin: 1.5px;
+  --shadow: 4px 4px 0 var(--ink); --shadow-press: 2px 2px 0 var(--ink);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --fast: 150ms; --snap: 220ms;
+  --font-display: "Syne", "Arial Black", sans-serif;
+  --font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-mark: "Gilbert";
 }
 ```
 
-Dark mode ("after hours"): paper `#121311`, paper-2 `#1A1B18`, paper-3 `#15211B`, ink `#ECE8DF`, muted `#A29E94`, rule `#34332E`, clay `#E26A4E`, pine `#6FB393`, focus `#8AA9FF`.
+Dark ("after the show"): bone becomes ink `#111111` / `#1B1B1A`, ink becomes `#F1EDE4`, shadows become bone `4px 4px 0 #F1EDE4`, vermilion lifts to `#FF5A45`, chartreuse stays `#C8F135` with ink text.
 
-## Type
+## Fluid type
 
-- Headlines: Newsreader 600 to 700, optical size 36 to 72, tight leading, `text-wrap: balance`. Heads are one weight and one color; never an italic or colored word inside a head.
-- Body and interface: Public Sans 400 at 17px / 1.6. Labels, nav, meta and table heads are Public Sans 600 a step smaller, sentence case, untracked.
-- Data: IBM Plex Mono with `tabular-nums` for bill numbers, the session countdown, timestamps, dates in the calendar and the reading tracker. Never for prose labels.
-- Scale (rem): 0.8125 / 0.9375 / 1.0625 / 1.25 / 1.625 / 2.25 / 3.25 / 4.5.
+- Display XL (hero manifesto): `clamp(3rem, 8vw, 7rem)`, Syne 800, -0.03em, line-height 0.92.
+- H1: `clamp(2.5rem, 6vw, 5rem)`. H2: `clamp(1.75rem, 3.4vw, 3rem)`. H3: `1.25rem` to `1.5rem`, Syne 700.
+- Body: Work Sans 17px / 1.6. Small: 0.875rem. Data: JetBrains Mono 0.8125rem, uppercase allowed for tags only, tabular numerals.
 
-## Grid
+## Breakpoints and grid
 
-- Container 1240px max, centred, 20px gutters on phones and 40px from 760px. At 1920 the gutters grow; the measure does not.
-- Front page: 12 columns, 32px column gap everywhere, columns separated by 1px vertical rules. Lead 8 / desk 4; Latest 8 / Alabama 4; culture band 7 / 5; guides as an asymmetric index (one tall lead entry, four stacked).
-- Spacing on a 4px scale: 4, 8, 12, 16, 24, 32, 48, 64, 96.
+- 390 (phone), 760 (tablet), 1080 (desktop), container 1280px max with 20 / 32 / 48px gutters.
+- Hero: 7 / 5 split from 1080, stacked below. News: 8 / 4. Directory: auto-fill cards, min 260px. One 24px gap everywhere.
 
 ## Components
 
-- Masthead: the Gilbert wordmark centred between a double hairline; dateline row in mono; the live reading tracker (`0%` to `100%`, mono) at the right of the menu bar with a 2px ink progress line.
-- Section head: a 2px ink rule over the section name in Newsreader; actions are plain text links ("All headlines"), never with glued arrows.
-- Status badge: square corners, 1px border, mono 12px, sentence case: `Open` (pine), `Next` (clay), `Watching`, `Law`, `Stopped`.
-- Civic index (local help): a ruled table. Name in Newsreader, what they do, where, when. Tags are bordered rectangles, not pills.
-- Story list: hairline between items, mono timestamp column, Newsreader headline, source in Public Sans.
-- Callouts: 1px border on paper-2. No dashed outlines, no side stripes, no shadows.
-- Buttons: one primary style, ink fill on paper, square, 44px tall; secondary is a 1px ink outline.
-- Sources: a hairline-topped list in a smaller size, set as a citation block.
+- HUD: sticky ink bar. Wordmark left, menu, live `%` read-out and a vermilion `NN DAYS TO SESSION` badge right.
+- Module: 2px ink border, bone fill, `--shadow`. Hover and active press 2px into the shadow (`translate(2px, 2px)`, `--shadow-press`).
+- Buttons: primary is ink fill with bone text and offset shadow; on chartreuse and ink bands they invert. Square corners.
+- Tags: JetBrains Mono, uppercase, 1.5px ink border, no radius.
+- Bands: chartreuse (Joy) and ink (Your Voices) are full-bleed; news sits on bone.
+- Guides: `details` rows, mono index at display size; the row inverts on hover; click expands a preview and link.
 
-## States and motion
+## Motion
 
-- Every interactive element: hover (underline or rule shift), `:focus-visible` (2px cobalt ring, instant), active (ink inverts).
-- Motion is still: no preloader, no custom cursor, no reveal-on-scroll. The ticker pauses on hover and stops under reduced motion.
-- `overflow-x: clip` on html and body.
-
-## Do and don't
-
-- Do let hairlines and type carry hierarchy; spend color only on clay (legislative urgency) and pine (joy, community).
-- Don't use rainbow gradients, purple or pink palettes, Inter or Roboto, icon cards, rounded pills, drop shadows, tracked all-caps labels, middle-dot meta strings or arrows glued to links.
+- 150 to 220ms, transform, opacity and colors only. No marquee, no preloader, no custom cursor, no scroll reveals. Under reduced motion every transition is instant.

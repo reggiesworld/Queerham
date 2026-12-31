@@ -59,6 +59,7 @@
         return '<a href="' + l[0] + '"' + (page === l[2] ? ' aria-current="page"' : "") + ">" + l[1] + "</a>";
       }).join("") + '<button class="nav-theme" type="button" id="nav-theme"></button></nav>' +
       '<div class="tools"><span class="upd" data-feed-updated></span><span class="read-pct" id="read-pct" aria-label="How far down the page you have read">0%</span>' +
+      (function () { var d = daysTo(2027, 2, 2); return d > 0 ? '<a class="hud-badge" href="/pages/session-watch"><b>' + d + '</b> ' + (d === 1 ? "day" : "days") + ' to session</a>' : d === 0 ? '<a class="hud-badge" href="/pages/session-watch">Session opens today</a>' : '<a class="hud-badge live" href="/pages/session-watch">Session is live</a>'; })() +
       '<button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode"></button>' +
       '<a class="support-pill" href="/pages/support">Support $3/mo</a>' +
       '<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>' +
@@ -488,6 +489,37 @@
   } else {
     if (pre) pre.remove();
     requestAnimationFrame(ready);
+  }
+
+  /* Local help directory: filter by place or audience */
+  var dir = document.getElementById("help-dir");
+  if (dir) {
+    var dbtns = Array.prototype.slice.call(document.querySelectorAll("[data-dir-filter]"));
+    var dcount = document.getElementById("help-count");
+    dbtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-dir-filter"), shown = 0;
+        dbtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        dir.querySelectorAll("[data-tags]").forEach(function (c) {
+          var on = f === "all" || c.getAttribute("data-tags").split(" ").indexOf(f) > -1;
+          c.hidden = !on; if (on) shown++;
+        });
+        if (dcount) dcount.textContent = shown + (shown === 1 ? " place" : " places");
+      });
+    });
+  }
+  /* Session Watch: ?status= filters the bills table (linked from the home page radar card) */
+  var swq = null; try { swq = new URLSearchParams(location.search).get("status"); } catch (e) {}
+  if (swq && page === "session-watch") {
+    var map = { watching: "amber", moving: "red", stopped: "green", law: "gray" }, cls = map[swq], kept = 0;
+    var tb = document.querySelector("#bills table");
+    if (cls && tb) {
+      tb.querySelectorAll("tbody tr").forEach(function (tr) { var on = !!tr.querySelector(".status." + cls); tr.hidden = !on; if (on) kept++; });
+      var note = document.createElement("p"); note.className = "filter-note"; note.setAttribute("role", "status");
+      note.innerHTML = "Showing <b>" + swq + "</b>: " + kept + (kept === 1 ? " item" : " items") + '. <a href="/pages/session-watch#bills">Show all</a>';
+      tb.parentNode.parentNode.insertBefore(note, tb.parentNode);
+      document.getElementById("bills").scrollIntoView();
+    }
   }
 
   /* Boot */

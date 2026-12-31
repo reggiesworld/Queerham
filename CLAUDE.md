@@ -1,37 +1,44 @@
-# queerham.com: art direction
+# queerham.com: creative and motion direction
 
-queerham is an independent LGBTQ+ news, legislative tracking and civic guide publication for Alabama and the South. Every design decision should make it read as a flagship independent newsroom, never as a template.
+queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama and the South, made in Birmingham.
 
-## Editorial identity
+## Concept: Modern Southern Zine + Civic Radar
 
-- The authority of investigative civic journalism (ProPublica, The Texas Tribune), paired with warm, grounded Southern editorial character (The Bitter Southerner).
-- Never: rainbow gradients, generic purple or pink "AI startup" palettes, Inter or Roboto, stock SaaS three-column icon cards, heavy drop shadows, rounded pill chips.
-- The `queerham` wordmark is set in Gilbert and stays.
+- Confident, kinetic, unapologetic and deeply useful. Alt-weekly zine energy with high-craft civic data design.
+- Avoid: traditional newspaper layouts, sterile SaaS templates, rainbow motifs, purple-blue gradients, Inter or Roboto, cookie-cutter three-column card grids, slow decorative marquees, animation libraries.
+- The `queerham` wordmark is the brand's Gilbert lettering. Headlines use the display face below.
 
 ## Typography
 
-- Headlines: a high-contrast editorial serif (Newsreader at display optical sizes).
-- Body copy and interface: a clean grotesque sans (Public Sans).
-- Data: a technical monospace (IBM Plex Mono) for bill numbers, session countdowns, timestamps and the reading progress indicator. Use tabular numerals for anything that counts or updates.
+- Display: Syne 700 to 800, tracking -0.03em, oversized for major headlines.
+- Body: Work Sans.
+- Data and meta: JetBrains Mono for bill numbers, countdowns, reading percentages and location tags, with tabular numerals.
 
-## Color and surface
+## Color: Electric Southern Earth
 
-- Paper `#F7F5F0`, ink `#141413`, hairline rules `#D8D3C8` at 1px, separating sections like a broadsheet.
-- Clay `#C84B31`: urgent legislative alerts and Session Watch only.
-- Pine `#1E4D3B`: LGBTQ+ Joy and community resources.
-- Every color and font goes through a token in `src/assets/editorial.css`. No literal colors past the token block.
+- Bone `#F4F1EA` base, obsidian ink `#111111`.
+- Signal vermilion `#E63926`: urgent civic alerts, the 2027 Session Watch countdown and active legislative tracking only.
+- Electric chartreuse `#C8F135`: LGBTQ+ Joy, community wins and active interactive highlights. A background color only; never chartreuse text on bone.
+- Tactile craft: 2px solid ink borders and offset solid shadows (`4px 4px 0 #111111`) on key interactive modules. No blurred shadows.
+- Every color and font goes through a token in `src/assets/radar.css`.
 
-## Information architecture
+## Motion
 
-- Masthead: the wordmark plus the live scroll-percentage reading tracker, print meets digital.
-- Alabama home base and Session Watch: an authoritative live legislative desk. Tabular countdown, clear status badges.
-- Local help: a scannable civic index with hairline borders and location and schedule tags.
-- Hard news and trackers (The Latest, Wider World) differ from culture and community (LGBTQ+ Joy, Your Voices) by typographic hierarchy and subtle surface shifts, not shadows.
-- Guides 01 to 05: an asymmetric editorial index with large monospace numerals and hairline dividers.
+- Fast: 150 to 220ms, `cubic-bezier(0.2, 0, 0, 1)`. Transform and opacity only.
+- Physical press: buttons and cards translate 2px, 2px into their offset shadow on hover and active.
+- Respect `prefers-reduced-motion` everywhere.
+
+## Signature components
+
+- Sticky civic HUD: wordmark, live scroll percentage and a live "days to session" badge for Feb. 2.
+- Alabama Radar split hero: manifesto and "What is law in Alabama now" on the left; the Session Watch 2027 card on the right with the countdown, prefiling status and quick-jump status filters.
+- Local help: a filterable directory with monospace tags and clear action links.
+- Rhythm: bone and ink news feeds (The Latest, Wider World) alternate with full-bleed chartreuse (LGBTQ+ Joy) and ink (Your Voices) bands.
+- Guides 01 to 05: oversized rows with monospace indices that invert on hover and expand on click.
 
 ## Working rules
 
-- `DESIGN.md` is the locked design system. Read it before changing any template or style.
-- Keep every link, form field, id, data attribute and script hook. `site.js` and `feed.js` render the header, feeds, ticker, countdown and footer.
-- Copy rules: never use em dashes; write "LGBTQ+" in site copy (the brand name queerham stays); independent and community sources only; no personal political views.
-- Test desktop (1440) and phone (390) in light and dark mode with Playwright before publishing. Preview on the `editorial` branch; `cloudflare` is the live branch.
+- `DESIGN.md` is the locked system. Read it before changing a template or style.
+- Keep every link, form field, id, data attribute and script hook. `site.js` and `feed.js` render the header, feeds, countdown and footer.
+- Copy: never use em dashes; "LGBTQ+" in site copy; independent and community sources only; no personal political views.
+- Test desktop (1440) and phone (390), light and dark, with Playwright before publishing. Preview branch `radar`; live branch `cloudflare`.

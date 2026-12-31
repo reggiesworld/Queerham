@@ -10,85 +10,122 @@ scripts: ["feed", "site"]
 ---
   <h1 class="sr-only">queerham: LGBTQ+ news, politics, legislative tracking and how-to guides for Alabama and the South</h1>
 
-  <div class="wrap front-page">
-
-    <section class="fp-lead" aria-labelledby="lead-h">
-      <h2 id="lead-h" class="desk-head">Today</h2>
-      <div class="feature" id="featured"></div>
-      <p class="more"><a href="/blogs/news">All stories</a></p>
-    </section>
-
-    <aside class="fp-desk" aria-labelledby="desk-h">
-      <h2 id="desk-h" class="desk-head clay">Session Watch</h2>
-      <p class="desk-sub">Alabama Legislature, 2027 regular session</p>
-      <div class="desk-count">
-        <span class="big-num" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</span>
-        <span class="desk-count-label">days until the Legislature convenes on Tue, Feb. 2</span>
+  <section class="wrap radar-hero" aria-labelledby="manifesto-h">
+    <div class="manifesto">
+      <p class="hero-place">Birmingham, Alabama</p>
+      <h2 id="manifesto-h" class="display">The South, read.</h2>
+      <p class="hero-line">What is happening to LGBTQ+ rights in Alabama and across the South, what it means for you, and what to do about it.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="/pages/states#alabama">What is law in Alabama now <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="/pages/protect">Protect yourself</a>
       </div>
-      <ol class="desk-cal timeline">
-        <li data-date="2026-12-01T00:00:00-06:00"><time datetime="2026-12-01">Dec. 1</time><span>Prefiling opened</span><b class="badge open" data-keep>Open</b></li>
-        <li data-date="2027-01-12T00:00:00-06:00"><time datetime="2027-01-12">Jan. 12</time><span>Organizational session</span><b class="badge">Upcoming</b></li>
-        <li data-date="2027-02-02T00:00:00-06:00"><time datetime="2027-02-02">Feb. 2</time><span>Regular session convenes</span><b class="badge">30 days</b></li>
-        <li data-date="2027-05-13T00:00:00-06:00"><time datetime="2027-05-13">May 13</time><span>Latest expected end</span><b class="badge">Ends</b></li>
-      </ol>
-      <p class="desk-note">We track every bill in Montgomery that touches LGBTQ+ life, from filing to signature.</p>
-      <a class="btn" href="/pages/session-watch">Open Session Watch</a>
-    </aside>
+    </div>
 
-    <section class="fp-latest" aria-labelledby="latest-h">
-      <div class="sec-head"><h2 id="latest-h">The Latest</h2><a href="/pages/live" data-feed-status>Loading</a></div>
+    <aside class="radar-card module" aria-labelledby="radar-h">
+      <div class="radar-top"><h2 id="radar-h">Session Watch 2027</h2><span class="tag live">Tracking</span></div>
+      <div class="radar-count">
+        <span class="big-num" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</span>
+        <span class="radar-unit">days until the Alabama Legislature convenes in Montgomery, Tue, Feb. 2</span>
+      </div>
+      <dl class="radar-status">
+        <div><dt>Prefiling</dt><dd><span class="tag on">Open since Dec. 1</span></dd></div>
+        <div><dt>Organizational session</dt><dd><span class="tag">Jan. 12</span></dd></div>
+        <div><dt>Bills we have confirmed</dt><dd><span class="tag">None yet</span></dd></div>
+      </dl>
+      <p class="radar-jump-label">Jump to bills by status</p>
+      <div class="radar-jump">
+        <a class="chip-link" href="/pages/session-watch?status=watching#bills">Watching</a>
+        <a class="chip-link" href="/pages/session-watch?status=moving#bills">Moving</a>
+        <a class="chip-link" href="/pages/session-watch?status=stopped#bills">Stopped</a>
+        <a class="chip-link" href="/pages/session-watch?status=law#bills">Law</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap lead-band" aria-labelledby="lead-h">
+    <div class="band-head"><h2 id="lead-h">Today's read</h2><a href="/blogs/news">All stories</a></div>
+    <div class="feature" id="featured"></div>
+  </section>
+
+  <section class="wrap news-grid" aria-label="Headlines">
+    <div class="news-main">
+      <div class="band-head"><h2 id="latest-h">The Latest</h2><a href="/pages/live" data-feed-status>Loading</a></div>
       <div class="feed-list lead-list" data-feed="queer" data-limit="5" data-lead data-lead-south data-skip-region="Alabama"></div>
       <p class="more"><a href="/pages/live">All headlines</a></p>
-    </section>
+    </div>
+    <div class="news-side">
+      <div class="band-head"><h2 id="al-h">Alabama</h2><a href="/pages/states#alabama">What is law</a></div>
+      <div class="feed-list" data-feed="alabama" data-limit="4" data-empty="No new Alabama headlines in the last few days. The tracker has what is in effect now."></div>
+    </div>
+  </section>
 
-    <section class="fp-al" aria-labelledby="al-h">
-      <div class="sec-head"><h2 id="al-h">Alabama</h2><a href="/pages/states#alabama">What is law now</a></div>
-      <div class="feed-list" data-feed="alabama" data-limit="5" data-empty="No new Alabama headlines in the last few days. The tracker has what is in effect now."></div>
-    </section>
+  <section class="band chartreuse" aria-labelledby="joy-h">
+    <div class="wrap band-inner">
+      <div class="band-title">
+        <h2 id="joy-h" class="display-md">LGBTQ+ Joy</h2>
+        <p>Wins, firsts and celebrations. News too.</p>
+        <a class="btn on-color" href="/pages/joy">All the joy</a>
+      </div>
+      <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
+    </div>
+  </section>
 
-    <section class="fp-help" aria-labelledby="help-h">
-      <div class="sec-head"><h2 id="help-h">Local help</h2><span class="sec-note">Birmingham and statewide</span></div>
-      <table class="civic-index">
-        <thead><tr><th scope="col">Organization</th><th scope="col">What they do</th><th scope="col">Where</th><th scope="col">When</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://alabamaequality.org/" target="_blank" rel="noopener">Alabama Equality</a></td><td>Statewide advocacy</td><td><span class="tag-box">Statewide</span></td><td><span class="tag-box quiet">See their site</span></td></tr>
-          <tr><td><a href="https://www.magiccityacceptancecenter.org/" target="_blank" rel="noopener">Magic City Acceptance Center</a></td><td>LGBTQ+ youth</td><td><span class="tag-box">Birmingham</span></td><td><span class="tag-box quiet">See their site</span></td></tr>
-          <tr><td><a href="/pages/protect#families">PFLAG Birmingham</a></td><td>Families</td><td><span class="tag-box">Birmingham</span><span class="tag-box">Online</span></td><td><span class="tag-box">2nd Tuesdays</span></td></tr>
-        </tbody>
-      </table>
-    </section>
+  <section class="wrap help-section" aria-labelledby="help-h">
+    <div class="band-head"><h2 id="help-h">Local help</h2><span class="sec-note" id="help-count" role="status">3 places</span></div>
+    <div class="dir-filters" role="group" aria-label="Filter local help">
+      <button type="button" class="chip-link" data-dir-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip-link" data-dir-filter="statewide" aria-pressed="false">Statewide</button>
+      <button type="button" class="chip-link" data-dir-filter="birmingham" aria-pressed="false">Birmingham</button>
+      <button type="button" class="chip-link" data-dir-filter="youth" aria-pressed="false">Youth</button>
+      <button type="button" class="chip-link" data-dir-filter="families" aria-pressed="false">Families</button>
+    </div>
+    <ul class="dir" id="help-dir">
+      <li class="module dir-card" data-tags="statewide advocacy">
+        <h3>Alabama Equality</h3>
+        <p>Statewide advocacy</p>
+        <div class="tags"><span class="tag">Statewide</span></div>
+        <a class="dir-link" href="https://alabamaequality.org/" target="_blank" rel="noopener">Visit Alabama Equality</a>
+      </li>
+      <li class="module dir-card" data-tags="birmingham youth">
+        <h3>Magic City Acceptance Center</h3>
+        <p>LGBTQ+ youth</p>
+        <div class="tags"><span class="tag">Youth</span><span class="tag">Birmingham</span></div>
+        <a class="dir-link" href="https://www.magiccityacceptancecenter.org/" target="_blank" rel="noopener">Visit the center</a>
+      </li>
+      <li class="module dir-card" data-tags="birmingham families">
+        <h3>PFLAG Birmingham</h3>
+        <p>Families, plus online groups</p>
+        <div class="tags"><span class="tag">Families</span><span class="tag">2nd Tuesdays</span><span class="tag">Birmingham</span></div>
+        <a class="dir-link" href="/pages/protect#families">Meeting details</a>
+      </li>
+    </ul>
+  </section>
 
-  </div>
+  <section class="wrap news-grid world" aria-labelledby="world-h">
+    <div class="news-full">
+      <div class="band-head"><h2 id="world-h">Wider World</h2><a href="/pages/world">More from the wider world</a></div>
+      <div class="feed-list world-row" data-feed="world" data-limit="3"></div>
+    </div>
+  </section>
 
-  <div class="culture-band">
-    <div class="wrap culture">
-      <section class="fp-joy" aria-labelledby="joy-h">
-        <div class="sec-head pine"><h2 id="joy-h">LGBTQ+ Joy</h2><a href="/pages/joy">More joy</a></div>
-        <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
-      </section>
-      <section class="fp-voices" aria-labelledby="voices-h">
-        <div class="sec-head"><h2 id="voices-h">Your Voices</h2></div>
+  <section class="band ink" aria-labelledby="voices-h">
+    <div class="wrap band-inner voices">
+      <h2 id="voices-h" class="display-md">Your Voices</h2>
+      <div>
         <p class="voices-q">What does LGBTQ+ life in the South look like for you?</p>
         <p>The wins, the weird, the everyday. Tell us your story and we may publish it, with the byline you choose.</p>
-        <a class="btn ghost" href="/blogs/news#share">Share your story</a>
-      </section>
+        <a class="btn on-color" href="/blogs/news#share">Share your story</a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="wrap front-page lower">
-    <section class="fp-world" aria-labelledby="world-h">
-      <div class="sec-head"><h2 id="world-h">Wider World</h2><a href="/pages/world">More from the wider world</a></div>
-      <div class="feed-list world-row" data-feed="world" data-limit="3"></div>
-    </section>
-
-    <section class="fp-guides" aria-labelledby="guides-h">
-      <div class="sec-head"><h2 id="guides-h">Guides</h2><span class="sec-note">Trackers and how-tos</span></div>
-      <ol class="guide-index">
-        <li class="gi-lead"><a href="/pages/states"><span class="gi-n">01</span><span class="gi-t">State by state</span><span class="gi-d">What is law now in Alabama and across the South, and what to watch in 2027.</span></a></li>
-        <li><a href="/pages/federal"><span class="gi-n">02</span><span class="gi-t">Federal</span><span class="gi-d">Executive orders, agency rules and Supreme Court cases, and where each stands in court.</span></a></li>
-        <li><a href="/pages/protect"><span class="gi-n">03</span><span class="gi-t">Protect yourself</span><span class="gi-d">Checklists for couples, parents, trans folks and everyone: documents, privacy, legal help.</span></a></li>
-        <li><a href="/pages/session-watch"><span class="gi-n">04</span><span class="gi-t">Session Watch</span><span class="gi-d">Every 2027 bill in Montgomery that touches LGBTQ+ life, tracked from filing to signature.</span></a></li>
-        <li><a href="/pages/about#standards"><span class="gi-n">05</span><span class="gi-t">Our standards</span><span class="gi-d">How we separate news from opinion, and how we fix mistakes in public.</span></a></li>
-      </ol>
-    </section>
-  </div>
+  <section class="wrap guides" aria-labelledby="guides-h">
+    <div class="band-head"><h2 id="guides-h">Guides</h2><span class="sec-note">Trackers and how-tos</span></div>
+    <div class="guide-rows">
+      <details class="guide-row"><summary><span class="gi-n">01</span><span class="gi-t">State by state</span></summary><div class="gi-body"><p>What is law now in Alabama and across the South, and what to watch in 2027.</p><a class="dir-link" href="/pages/states">Open the state tracker</a></div></details>
+      <details class="guide-row"><summary><span class="gi-n">02</span><span class="gi-t">Federal</span></summary><div class="gi-body"><p>Executive orders, agency rules and Supreme Court cases, and where each stands in court.</p><a class="dir-link" href="/pages/federal">Open the federal tracker</a></div></details>
+      <details class="guide-row"><summary><span class="gi-n">03</span><span class="gi-t">Protect yourself</span></summary><div class="gi-body"><p>Checklists for couples, parents, trans folks and everyone: documents, privacy, legal help.</p><a class="dir-link" href="/pages/protect">Open the checklists</a></div></details>
+      <details class="guide-row"><summary><span class="gi-n">04</span><span class="gi-t">Session Watch</span></summary><div class="gi-body"><p>Every 2027 bill in Montgomery that touches LGBTQ+ life, tracked from filing to signature.</p><a class="dir-link" href="/pages/session-watch">Open Session Watch</a></div></details>
+      <details class="guide-row"><summary><span class="gi-n">05</span><span class="gi-t">Our standards</span></summary><div class="gi-body"><p>How we separate news from opinion, and how we fix mistakes in public.</p><a class="dir-link" href="/pages/about#standards">Read our standards</a></div></details>
+    </div>
+  </section>
