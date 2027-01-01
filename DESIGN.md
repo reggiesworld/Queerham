@@ -6,14 +6,14 @@ The locked system. Every page reads it and shares it. Tokens live in `src/assets
 
 - Concept: Modern Southern Zine + Civic Radar. A Birmingham alt-weekly that also runs the state's sharpest legislative tracker.
 - Signature: the Session Watch card in the split hero, a hard-bordered module with an offset shadow, live countdown and status filters.
-- Brief-locked choices (kept on purpose, scanners told to ignore): ink with one chartreuse accent, uppercase monospace tags, 01 to 05 indices, arrow on the primary action.
+- Brief-locked choices (kept on purpose, scanners told to ignore): Birds of a Feather accents on ink and paper, uppercase monospace tags, 01 to 05 indices, arrow on the primary action.
 
 ## Tokens
 
 ```css
 :root {
-  --bone: #F4F1EA; --bone-2: #EAE5D9; --ink: #111111; --ink-2: #3A3833; --muted: #5E5A52;
-  --vermilion: #E63926; --vermilion-ink: #B3261A; --chartreuse: #C8F135;
+  --bone: #F1EEE7; --bone-2: #E4DED2; --ink: #10201F; --ink-2: #3A3833; --muted: #5E5A52;
+  --diode-blue: #2350C8; --aqua-splash: #85CED1; --amphibious: #0E3B3A; --gold-flake: #C99A2E; --focus: #1D44AE;
   --line: 2px; --line-thin: 1.5px;
   --shadow: 4px 4px 0 var(--ink); --shadow-press: 2px 2px 0 var(--ink);
   --ease: cubic-bezier(0.2, 0, 0, 1); --fast: 150ms; --snap: 220ms;
@@ -24,7 +24,7 @@ The locked system. Every page reads it and shares it. Tokens live in `src/assets
 }
 ```
 
-Dark ("after the show"): bone becomes ink `#111111` / `#1B1B1A`, ink becomes `#F1EDE4`, shadows become bone `4px 4px 0 #F1EDE4`, vermilion lifts to `#FF5A45`, chartreuse stays `#C8F135` with ink text.
+Dark ("after the show"): bone becomes ink `#111111` / `#1B1B1A`, ink becomes `#F1EDE4`, shadows become bone `4px 4px 0 #F1EDE4`, Diode Blue lifts to `#8FA8FF` for text, Aqua Splash stays `#85CED1` with ink text.
 
 ## Fluid type
 
@@ -39,13 +39,13 @@ Dark ("after the show"): bone becomes ink `#111111` / `#1B1B1A`, ink becomes `#F
 
 ## Components
 
-- HUD: sticky ink bar. Wordmark left, menu, live `%` read-out and a vermilion `NN DAYS TO SESSION` badge right.
+- HUD: sticky ink bar. Wordmark left, menu, live `%` read-out and a Diode Blue `NN DAYS TO SESSION` badge right.
 - Module: 2px ink border, bone fill, `--shadow`. Hover and active press 2px into the shadow (`translate(2px, 2px)`, `--shadow-press`).
-- Buttons: primary is ink fill with bone text and offset shadow; on chartreuse and ink bands they invert. Square corners.
+- Buttons: primary is ink fill with bone text and offset shadow; on aqua and deep-green bands they invert. Square corners.
 - Tags: JetBrains Mono, uppercase, 1.5px ink border, no radius.
-- Bands: chartreuse (Joy) and ink (Your Voices) are full-bleed; news sits on bone.
+- Bands: Aqua Splash (Joy) and ink (Your Voices) are full-bleed; news sits on bone.
 - Guides: `details` rows, mono index at display size; the row inverts on hover; click expands a preview and link.
 
 ## Motion
 
-- 150 to 220ms, transform, opacity and colors only. No marquee, no preloader, no custom cursor, no scroll reveals. Under reduced motion every transition is instant.
+- 150 to 220ms, transform, opacity and colors only. Marquees (fast, pausable on hover, static under reduced motion): the community strip under the hero, the Diode Blue Session Watch strip, and the headline ticker on news pages. Small details move: countdown rolls up, section rules draw in, the HUD badge pulses, arrows nudge, cards tilt, guide "+" turns. No preloader, no custom cursor. Under reduced motion every transition is instant.

@@ -39,10 +39,10 @@
 
   /* Masthead and dateline */
   var links = [
-    ["/pages/live", "Latest", "live"], ["/pages/session-watch", "Session Watch", "session-watch"], ["/pages/protect", "Protect", "protect"],
-    ["/pages/joy", "LGBTQ+ Joy", "joy"], ["/blogs/news", "Stories", "news"], ["/pages/states", "States", "states"], ["/pages/federal", "Federal", "federal"],
-    ["/pages/world", "Wider World", "world"], ["/pages/about", "About", "about"]
+    ["/pages/newsroom", "News", "newsroom"], ["/pages/session-watch", "Session Watch", "session-watch"], ["/#help", "Local help", "help"],
+    ["/pages/protect", "Protect", "protect"], ["/pages/joy", "LGBTQ+ Joy", "joy"], ["/blogs/news", "Stories", "news"], ["/pages/about", "About", "about"]
   ];
+  var newsPages = ["live", "states", "federal", "world"];
   var header = document.getElementById("site-header");
   var tb = null, nt = null;
   if (header) {
@@ -54,9 +54,9 @@
       '<div class="tagline">The South, read.</div></div>';
     header.insertAdjacentHTML("afterend",
       '<div class="dateline-wrap" id="dateline"><div class="wrap dateline">' +
-      '<a class="mini-logo" href="/">queerham</a>' +
+      '<a class="mini-logo" href="/" aria-label="queerham home"><span class="mono-mark">queerham</span><img class="color-mark" src="/assets/img/queerham-color.svg" alt="" width="148" height="40"></a>' +
       '<nav class="nav" id="nav" aria-label="Main">' + links.map(function (l) {
-        return '<a href="' + l[0] + '"' + (page === l[2] ? ' aria-current="page"' : "") + ">" + l[1] + "</a>";
+        return '<a href="' + l[0] + '"' + (page === l[2] || (l[2] === "newsroom" && newsPages.indexOf(page) > -1) ? ' aria-current="page"' : "") + ">" + l[1] + "</a>";
       }).join("") + '<button class="nav-theme" type="button" id="nav-theme"></button></nav>' +
       '<div class="tools"><span class="upd" data-feed-updated></span><span class="read-pct" id="read-pct" aria-label="How far down the page you have read">0%</span>' +
       (function () { var d = daysTo(2027, 2, 2); return d > 0 ? '<a class="hud-badge" href="/pages/session-watch"><b>' + d + '</b> ' + (d === 1 ? "day" : "days") + ' to session</a>' : d === 0 ? '<a class="hud-badge" href="/pages/session-watch">Session opens today</a>' : '<a class="hud-badge live" href="/pages/session-watch">Session is live</a>'; })() +
@@ -124,7 +124,7 @@
       return '<a href="' + esc(i.link) + '" target="_blank" rel="noopener"><span class="src">' + esc(i.source) + "</span>" + esc(i.title) + '</a><span class="sep"></span>';
     }).join("");
     track.innerHTML = html + '<span aria-hidden="true" style="display:contents">' + html + "</span>";
-    track.style.setProperty("--dur", Math.max(60, items.length * 7) + "s");
+    track.style.setProperty("--dur", Math.max(40, items.length * 4) + "s");
   }
 
   /* Footer */
@@ -146,11 +146,11 @@
       '<div class="site-footer"><div class="wrap"><div class="cols">' +
       "<div><p style=\"font:italic 400 1.3rem var(--serif);color:var(--ink);max-width:440px\">News, advocacy and plain-language guides for LGBTQ+ people across the South.</p>" +
       '<p class="updated">Based in Birmingham, Alabama. Nothing here is legal or medical advice. Headlines in The Latest link to outside outlets that queerham does not control.</p></div>' +
-      '<div><strong>Read</strong><ul><li><a href="/pages/live">The Latest</a></li><li><a href="/pages/session-watch">Session Watch</a></li><li><a href="/pages/joy">LGBTQ+ Joy</a></li><li><a href="/pages/world">Wider world</a></li><li><a href="/blogs/news">Stories</a></li>' +
+      '<div><strong>Read</strong><ul><li><a href="/pages/newsroom">The Newsroom</a></li><li><a href="/pages/live">The Latest</a></li><li><a href="/pages/session-watch">Session Watch</a></li><li><a href="/pages/joy">LGBTQ+ Joy</a></li><li><a href="/pages/world">Wider world</a></li><li><a href="/blogs/news">Stories</a></li>' +
       '<li><a href="/pages/states">State tracker</a></li><li><a href="/pages/federal">Federal tracker</a></li><li><a href="/pages/vote">2026 election results</a></li></ul></div>' +
       '<div><strong>About</strong><ul><li><a href="/pages/support">Support queerham</a></li><li><a href="/pages/about">About</a></li><li><a href="/blogs/news#share">Share your story</a></li><li><a href="/pages/about#standards">Editorial standards</a></li>' +
       '<li><a href="/pages/about#corrections">Corrections</a></li><li><a href="https://www.instagram.com/queer.ham/" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
-      '</div><div class="footer-word" aria-hidden="true">queerham</div></div></div>';
+      '</div><div class="footer-word" aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="1200" height="325" loading="lazy"></div></div></div>';
   }
 
   /* Posts (original stories) */
@@ -521,6 +521,31 @@
       document.getElementById("bills").scrollIntoView();
     }
   }
+
+  /* Radar motion details */
+  var calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  // Community marquees: duplicate each track once so it loops without a seam
+  document.querySelectorAll(".mq-track").forEach(function (t) {
+    var clone = t.innerHTML; t.insertAdjacentHTML("beforeend", '<span class="mq-copy" aria-hidden="true">' + clone + "</span>");
+  });
+  // Countdown numbers roll up from zero the first time they are seen
+  if (!calm && "IntersectionObserver" in window) {
+    var rolled = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; rolled.unobserve(e.target);
+        var el = e.target, end = parseInt(el.textContent, 10); if (!(end > 0)) return;
+        var t0 = performance.now(), dur = 700;
+        (function tick(t) { var k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(tick); })(t0);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".radar-count .big-num").forEach(function (el) { rolled.observe(el); });
+    // Section rules draw in as they enter the screen
+    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".band-head, .guide-rows, .door-links").forEach(function (el) { el.classList.add("draw"); seen.observe(el); });
+  }
+  // The local help count bumps when a filter changes it
+  var hc = document.getElementById("help-count");
+  if (hc && "MutationObserver" in window) new MutationObserver(function () { hc.classList.remove("bump"); void hc.offsetWidth; hc.classList.add("bump"); }).observe(hc, { childList: true, characterData: true, subtree: true });
 
   /* Boot */
   function boot() { reveal(); observeCounts(); initFeed(); onScroll(); }

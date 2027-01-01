@@ -1,0 +1,48 @@
+---
+layout: "base.njk"
+permalink: "/pages/newsroom.html"
+address: "/pages/newsroom"
+page_id: "newsroom"
+title: "The Newsroom | queerham"
+og_title: "The Newsroom | queerham"
+description: "queerham's newsroom: our own stories and explainers, plus the latest headlines on LGBTQ+ rights in Alabama, the South and Washington."
+scripts: ["feed", "site"]
+---
+  <section class="wrap newsroom-head" aria-labelledby="nr-h">
+    <p class="hero-place">The Newsroom</p>
+    <h1 id="nr-h" class="display">What is happening, and what it means.</h1>
+    <p class="hero-line">Our own reporting and explainers, plus headlines from independent and community outlets, updated through the day.</p>
+    <nav class="radar-jump nr-jump" aria-label="Newsroom sections">
+      <a class="chip-link" href="/pages/live">The Latest</a>
+      <a class="chip-link" href="/blogs/news">Our stories</a>
+      <a class="chip-link" href="/pages/session-watch">Session Watch</a>
+      <a class="chip-link" href="/pages/states">States</a>
+      <a class="chip-link" href="/pages/federal">Federal</a>
+      <a class="chip-link" href="/pages/world">Wider World</a>
+    </nav>
+  </section>
+
+  <section class="wrap lead-band" aria-labelledby="lead-h">
+    <div class="band-head"><h2 id="lead-h">Today's read</h2><a href="/blogs/news">All stories</a></div>
+    <div class="feature" id="featured"></div>
+  </section>
+
+  <section class="wrap news-grid" aria-label="Headlines">
+    <div class="news-main">
+      <div class="band-head"><h2 id="latest-h">The Latest</h2><a href="/pages/live" data-feed-status>Loading</a></div>
+      <div class="feed-list lead-list" data-feed="queer" data-limit="5" data-lead data-lead-south data-skip-region="Alabama"></div>
+      <p class="more"><a href="/pages/live">All headlines</a></p>
+    </div>
+    <div class="news-side">
+      <div class="band-head"><h2 id="al-h">Alabama</h2><a href="/pages/states#alabama">What is law</a></div>
+      <div class="feed-list" data-feed="alabama" data-limit="4" data-empty="No new Alabama headlines in the last few days. The tracker has what is in effect now."></div>
+    </div>
+  </section>
+
+  <section class="wrap news-grid world" aria-labelledby="world-h">
+    <div class="news-full">
+      <div class="band-head"><h2 id="world-h">Wider World</h2><a href="/pages/world">More from the wider world</a></div>
+      <div class="feed-list world-row" data-feed="world" data-limit="3"></div>
+    </div>
+  </section>
+

@@ -5,8 +5,8 @@ queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama a
 ## Concept: Modern Southern Zine + Civic Radar
 
 - Confident, kinetic, unapologetic and deeply useful. Alt-weekly zine energy with high-craft civic data design.
-- Avoid: traditional newspaper layouts, sterile SaaS templates, rainbow motifs, purple-blue gradients, Inter or Roboto, cookie-cutter three-column card grids, slow decorative marquees, animation libraries.
-- The `queerham` wordmark is the brand's Gilbert lettering. Headlines use the display face below.
+- Avoid: traditional newspaper layouts, sterile SaaS templates, rainbow motifs, purple-blue gradients, Inter or Roboto, cookie-cutter three-column card grids, slow or decorative-only marquees, animation libraries.
+- The `queerham` wordmark is the brand's Gilbert lettering. Gilbert Color (from the SVG-in-OpenType file, rendered as `src/assets/img/queerham-color.svg` so it shows in every browser) is used on purpose: HUD wordmark on hover, marquee markers and the footer wordmark. Gilbert Bold in one color everywhere else. Headlines use the display face below.
 
 ## Typography
 
@@ -14,11 +14,12 @@ queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama a
 - Body: Work Sans.
 - Data and meta: JetBrains Mono for bill numbers, countdowns, reading percentages and location tags, with tabular numerals.
 
-## Color: Electric Southern Earth
+## Color: Pantone 2027 "Birds of a Feather"
 
-- Bone `#F4F1EA` base, obsidian ink `#111111`.
-- Signal vermilion `#E63926`: urgent civic alerts, the 2027 Session Watch countdown and active legislative tracking only.
-- Electric chartreuse `#C8F135`: LGBTQ+ Joy, community wins and active interactive highlights. A background color only; never chartreuse text on bone.
+- Feather-gray paper `#F1EEE7` base, deep green-black ink `#10201F`. Only Aqua Splash `#85CED1` is a published hex; the other values are screen approximations of the named Pantone colors.
+- Diode Blue `#2350C8`: the 2027 Session Watch countdown, active legislative tracking and urgent civic alerts. Paper text on blue fills.
+- Aqua Splash `#85CED1`: LGBTQ+ Joy, community wins and active interactive highlights. Background only, always with ink text.
+- Amphibious `#0E3B3A` for the Your Voices band; Gold Flake `#C99A2E` for the reader-support band; Feather Gray, Polished Turquoise, Celtic Glow and Willow are reserved for illustration and social graphics.
 - Tactile craft: 2px solid ink borders and offset solid shadows (`4px 4px 0 #111111`) on key interactive modules. No blurred shadows.
 - Every color and font goes through a token in `src/assets/radar.css`.
 
@@ -33,7 +34,8 @@ queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama a
 - Sticky civic HUD: wordmark, live scroll percentage and a live "days to session" badge for Feb. 2.
 - Alabama Radar split hero: manifesto and "What is law in Alabama now" on the left; the Session Watch 2027 card on the right with the countdown, prefiling status and quick-jump status filters.
 - Local help: a filterable directory with monospace tags and clear action links.
-- Rhythm: bone and ink news feeds (The Latest, Wider World) alternate with full-bleed chartreuse (LGBTQ+ Joy) and ink (Your Voices) bands.
+- The home page is community-first: hero, Local help, Your Voices (Amphibious band), LGBTQ+ Joy (Aqua Splash band), a doorway to the newsroom, then Guides 01 to 05. No news feeds on the home page except the Joy band.
+- News lives on its own pages: `/pages/newsroom` (lead stories, The Latest, Alabama, Wider World) plus The Latest, States, Federal, Wider World and Stories. The nav "News" item lights up on all of them.
 - Guides 01 to 05: oversized rows with monospace indices that invert on hover and expand on click.
 
 ## Working rules

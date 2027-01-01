@@ -3,21 +3,19 @@ layout: "base.njk"
 permalink: "/index.html"
 address: "/"
 page_id: "home"
-title: "queerham | LGBTQ+ news and guides for Alabama and the South"
+title: "queerham | LGBTQ+ community, news and guides for Alabama and the South"
 og_title: "queerham | The South, read."
-description: "The latest headlines and plain-language guides on LGBTQ+ rights in the Southeast and in Washington: what is happening, how it affects you, and how to protect yourself."
+description: "A home base for LGBTQ+ people in Alabama and across the South: local help, community stories, joy, and plain-language guides to what is happening and how to protect yourself."
 scripts: ["feed", "site"]
 ---
-  <h1 class="sr-only">queerham: LGBTQ+ news, politics, legislative tracking and how-to guides for Alabama and the South</h1>
-
   <section class="wrap radar-hero" aria-labelledby="manifesto-h">
     <div class="manifesto">
       <p class="hero-place">Birmingham, Alabama</p>
       <h2 id="manifesto-h" class="display">The South, read.</h2>
-      <p class="hero-line">What is happening to LGBTQ+ rights in Alabama and across the South, what it means for you, and what to do about it.</p>
+      <p class="hero-line">A home base for LGBTQ+ folks in Alabama and across the South. Find your people, get help, share your story, and know what is coming.</p>
       <div class="btn-row">
-        <a class="btn primary" href="/pages/states#alabama">What is law in Alabama now <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href="/pages/protect">Protect yourself</a>
+        <a class="btn primary" href="#help">Find local help <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="/blogs/news#share">Share your story</a>
       </div>
     </div>
 
@@ -42,35 +40,13 @@ scripts: ["feed", "site"]
     </aside>
   </section>
 
-  <section class="wrap lead-band" aria-labelledby="lead-h">
-    <div class="band-head"><h2 id="lead-h">Today's read</h2><a href="/blogs/news">All stories</a></div>
-    <div class="feature" id="featured"></div>
-  </section>
-
-  <section class="wrap news-grid" aria-label="Headlines">
-    <div class="news-main">
-      <div class="band-head"><h2 id="latest-h">The Latest</h2><a href="/pages/live" data-feed-status>Loading</a></div>
-      <div class="feed-list lead-list" data-feed="queer" data-limit="5" data-lead data-lead-south data-skip-region="Alabama"></div>
-      <p class="more"><a href="/pages/live">All headlines</a></p>
+  <div class="mq mq-community" aria-label="What queerham is for">
+    <div class="mq-track">
+      <span>Find your people</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Get help</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Share your story</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Know what is coming</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>The South, read.</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i>
     </div>
-    <div class="news-side">
-      <div class="band-head"><h2 id="al-h">Alabama</h2><a href="/pages/states#alabama">What is law</a></div>
-      <div class="feed-list" data-feed="alabama" data-limit="4" data-empty="No new Alabama headlines in the last few days. The tracker has what is in effect now."></div>
-    </div>
-  </section>
+  </div>
 
-  <section class="band chartreuse" aria-labelledby="joy-h">
-    <div class="wrap band-inner">
-      <div class="band-title">
-        <h2 id="joy-h" class="display-md">LGBTQ+ Joy</h2>
-        <p>Wins, firsts and celebrations. News too.</p>
-        <a class="btn on-color" href="/pages/joy">All the joy</a>
-      </div>
-      <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
-    </div>
-  </section>
-
-  <section class="wrap help-section" aria-labelledby="help-h">
+  <section class="wrap help-section" id="help" aria-labelledby="help-h">
     <div class="band-head"><h2 id="help-h">Local help</h2><span class="sec-note" id="help-count" role="status">3 places</span></div>
     <div class="dir-filters" role="group" aria-label="Filter local help">
       <button type="button" class="chip-link" data-dir-filter="all" aria-pressed="true">All</button>
@@ -101,13 +77,6 @@ scripts: ["feed", "site"]
     </ul>
   </section>
 
-  <section class="wrap news-grid world" aria-labelledby="world-h">
-    <div class="news-full">
-      <div class="band-head"><h2 id="world-h">Wider World</h2><a href="/pages/world">More from the wider world</a></div>
-      <div class="feed-list world-row" data-feed="world" data-limit="3"></div>
-    </div>
-  </section>
-
   <section class="band ink" aria-labelledby="voices-h">
     <div class="wrap band-inner voices">
       <h2 id="voices-h" class="display-md">Your Voices</h2>
@@ -116,6 +85,40 @@ scripts: ["feed", "site"]
         <p>The wins, the weird, the everyday. Tell us your story and we may publish it, with the byline you choose.</p>
         <a class="btn on-color" href="/blogs/news#share">Share your story</a>
       </div>
+    </div>
+  </section>
+
+  <section class="band chartreuse" aria-labelledby="joy-h">
+    <div class="wrap band-inner">
+      <div class="band-title">
+        <h2 id="joy-h" class="display-md">LGBTQ+ Joy</h2>
+        <p>Wins, firsts and celebrations from our community, near and far.</p>
+        <a class="btn on-color" href="/pages/joy">All the joy</a>
+      </div>
+      <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
+    </div>
+  </section>
+
+  <div class="mq mq-civic reverse" aria-label="Session Watch dates">
+    <div class="mq-track">
+      <span>Session Watch 2027</span><b aria-hidden="true">/</b><span>Prefiling open since Dec. 1</span><b aria-hidden="true">/</b><span>Organizational session Jan. 12</span><b aria-hidden="true">/</b><span>Alabama Legislature convenes Feb. 2</span><b aria-hidden="true">/</b><span>Know your lawmakers</span><b aria-hidden="true">/</b>
+    </div>
+  </div>
+
+  <section class="wrap doorway" aria-labelledby="door-h">
+    <div class="module door">
+      <div class="door-title">
+        <p class="hero-place">The Newsroom</p>
+        <h2 id="door-h" class="display-md">Need the news?</h2>
+        <p>Our stories, explainers and the latest headlines live on their own page, so this one can stay about us.</p>
+        <a class="btn primary" href="/pages/newsroom">Go to the newsroom <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <ul class="door-links">
+        <li><a href="/pages/live"><b>The Latest</b><span>Headlines updated through the day</span></a></li>
+        <li><a href="/blogs/news"><b>Our stories</b><span>Explainers, reporting and your voices</span></a></li>
+        <li><a href="/pages/states"><b>State tracker</b><span>What is law across the South</span></a></li>
+        <li><a href="/pages/federal"><b>Federal tracker</b><span>Washington, the courts and agency rules</span></a></li>
+      </ul>
     </div>
   </section>
 
