@@ -53,6 +53,19 @@ noindex: true
   .tt-d .tt-tag { font: 600 .75rem "IBM Plex Mono", monospace; text-transform: uppercase; }
   .tt-d .tt-num { font: 900 7rem "Big Shoulders Display", sans-serif; }
   .tt-d .tt-card h3 { font: 800 1.75rem "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
+  /* E: Gilbert + Gloock */
+  .tt-e { background: transparent; }
+  .tt-e h2.tt-hero { font: 700 clamp(3rem, 7.5vw, 6.5rem) "Gilbert", sans-serif; letter-spacing: -0.01em; }
+  .tt-e p.tt-body, .tt-e .tt-card p { font-family: "Newsreader", serif; }
+  .tt-e .tt-tag { font: 600 .75rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+  .tt-e .tt-num { font-family: "Gilbert", sans-serif; }
+  .tt-e .tt-card h3 { font: 400 1.875rem "Gloock", serif; letter-spacing: -0.01em; }
+  .tt-extra { display: none; }
+  .tt-e .tt-extra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+  @media (min-width: 1000px) { .tt-e .tt-extra { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tt-e .tt-sec { font: 700 2.5rem/1 "Gilbert", sans-serif; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin: 0 0 12px; }
+  .tt-e .tt-story { font: 400 1.5rem/1.1 "Gloock", serif; margin: 0 0 6px; }
+  .tt-e .tt-meta { font: 400 .75rem "IBM Plex Mono", monospace; color: var(--muted); text-transform: uppercase; }
 </style>
   <section class="wrap tt-intro">
     <h1>Type test</h1>
@@ -63,6 +76,7 @@ noindex: true
   ["a", "A. The original", "Newsreader headlines and body, Anton labels, IBM Plex Mono numbers. What queerham.com uses today."],
   ["b", "B. Gilbert up front", "Your Gilbert for headlines and big numbers, Newsreader for reading, Plex Mono for tags. The brand font does the shouting."],
   ["c", "C. Zine serif", "Gloock, a high-contrast display serif, for headlines. Newsreader body, Anton labels. More book and magazine."],
+  ["e", "E. Gilbert + Gloock", "Gilbert for short loud lines (hero, section names, big numbers). Gloock for story headlines. Newsreader for reading. Plex Mono for tags."],
   ["d", "D. Poster", "Big Shoulders Display in caps for headlines, Bricolage Grotesque for story titles, Newsreader body. Gig-poster energy."]
 ] %}
 {% for s in sets %}
@@ -80,6 +94,11 @@ noindex: true
         <h3>What changed this fall, and what to watch in 2027</h3>
         <p>A crisis line came back, a Medicaid rule took effect, and Alabama elected its first openly transgender lawmaker.</p>
       </div>
+    </div>
+    <div class="tt-extra" aria-hidden="{{ 'false' if s[0] == 'e' else 'true' }}">
+      <div><p class="tt-sec">Local help</p><p class="tt-story">Magic City Acceptance Center opens Saturday hours</p><p class="tt-meta">Birmingham / Youth</p></div>
+      <div><p class="tt-sec">Your Voices</p><p class="tt-story">"We held Pride in a church parking lot, and it was perfect"</p><p class="tt-meta">Dothan, AL / Story</p></div>
+      <div><p class="tt-sec">Issue 01</p><p class="tt-story">Poems, photos and stories from a year of queer Southern life</p><p class="tt-meta">Pride 2027 / Open call</p></div>
     </div>
   </section>
 {% endfor %}
