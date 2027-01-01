@@ -10,9 +10,9 @@ queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama a
 
 ## Typography
 
-- Display: Syne 700 to 800, tracking -0.03em, oversized for major headlines.
-- Body: Work Sans.
-- Data and meta: JetBrains Mono for bill numbers, countdowns, reading percentages and location tags, with tabular numerals.
+- Display: Gilbert Bold (the brand font, one weight) for headlines, section names and big numbers such as the countdown and issue numbers. Tracking about -0.01em.
+- Body and UI: Newsreader, 18px, for reading, buttons and the menu.
+- Data and meta: IBM Plex Mono for bill numbers, countdowns, reading percentages and location tags, with tabular numerals.
 
 ## Color: Pantone 2027 "Birds of a Feather"
 
