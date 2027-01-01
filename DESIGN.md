@@ -49,3 +49,9 @@ Dark ("after the show"): bone becomes ink `#111111` / `#1B1B1A`, ink becomes `#F
 ## Motion
 
 - 150 to 220ms, transform, opacity and colors only. Marquees (fast, pausable on hover, static under reduced motion): the community strip under the hero, the Diode Blue Session Watch strip, and the headline ticker on news pages. Small details move: countdown rolls up, section rules draw in, the HUD badge pulses, arrows nudge, cards tilt, guide "+" turns. No preloader, no custom cursor. Under reduced motion every transition is instant.
+
+## Palette update (Jan 1, 2027)
+The Birds of a Feather palette is replaced by a permanent palette built from the Gilbert Color wordmark (tokens at the top of `src/assets/issue.css`):
+paper `#F4EFE6`, ink `#0E1A2B`, civic blue `#00299F` (news, Session Watch, links), joy magenta `#E04CBC` (the wordmark magenta #DA3AB3, nudged lighter so ink text passes contrast) (community and Joy, background only with ink text),
+sun `#FFC843` (highlights, reader support), print orange `#FF6B00` (zine blocks only). Wordmark-only colors: `#00B3E3`, `#05CE7C`, `#DA2D2F`.
+Each year's zine takes one issue accent; 2027 is Pantone Aqua Splash `#85CED1`.

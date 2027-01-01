@@ -1,6 +1,31 @@
 /* Issue 01 frame: the site as a zine. Loaded after radar.css; reuses its tokens, fonts and motion. */
 /* Hallmark · editorial · redesign: layout · shape: fixed contents rail, cover + two-page spreads with folios and running heads · signature: the cover with cover lines */
 /* avoid-ai-design-ignore: SD4 SD7 (page numbers and 01 to 06 folios are the zine device) */
+/* Palette (Jan 1): built from the Gilbert Color wordmark. Paper and ink carry the page; civic blue = news and the legislature;
+   joy magenta = community and joy; sun = highlights and reader support; print orange = zine blocks only; the issue accent changes each year
+   (2027: Pantone Aqua Splash). Older token names are pointed at the new roles so every component follows. */
+:root {
+  --paper-c: #F4EFE6; --paper-2c: #E9E2D5; --ink-c: #0E1A2B;
+  --civic: #00299F; --joy-c: #E04CBC; --sun: #FFC843; --print: #FF6B00; --issue: #85CED1;
+  --wm-cyan: #00B3E3; --wm-green: #05CE7C; --wm-red: #DA2D2F;
+  --bone: var(--paper-c); --bone-2: var(--paper-2c); --ink: var(--ink-c); --ink-2: #2E3A4C; --muted: #586274; --rule: #CCC3B3;
+  --diode-blue: var(--civic); --vermilion: var(--civic); --vermilion-fill: var(--civic); --vermilion-ink: var(--civic); --on-vermilion: var(--paper-c);
+  --aqua-splash: var(--joy-c); --chartreuse: var(--joy-c); --on-chartreuse: var(--ink-c);
+  --gold-flake: var(--sun); --amphibious: var(--ink-c);
+  --accent: var(--civic); --focus: var(--civic); --hud: var(--ink-c); --on-hud: var(--paper-c); --shadow-c: var(--ink-c);
+}
+:root[data-theme="dark"] {
+  --bone: #0B1320; --bone-2: #142033; --ink: #F1ECE3; --ink-2: #CDD3DD; --muted: #9DA7B8; --rule: #2A3648;
+  --diode-blue: #8DA2FF; --vermilion: #8DA2FF; --vermilion-ink: #A8B8FF; --vermilion-fill: #2446C9; --accent: #A8B8FF; --focus: #FFC843;
+  --hud: #050A12; --on-hud: #F1ECE3; --shadow-c: #F1ECE3; --amphibious: #142033;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bone: #0B1320; --bone-2: #142033; --ink: #F1ECE3; --ink-2: #CDD3DD; --muted: #9DA7B8; --rule: #2A3648;
+    --diode-blue: #8DA2FF; --vermilion: #8DA2FF; --vermilion-ink: #A8B8FF; --vermilion-fill: #2446C9; --accent: #A8B8FF; --focus: #FFC843;
+    --hud: #050A12; --on-hud: #F1ECE3; --shadow-c: #F1ECE3; --amphibious: #142033;
+  }
+}
 :root { --rail: 248px; --gutter-rule: var(--line-thin) solid var(--ink); }
 
 /* ---------- Contents rail (desktop) ---------- */
@@ -79,19 +104,19 @@
   .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 88svh; }
   .spread > .runhead { padding-left: 40px; padding-right: 40px; }
   .page { padding: 48px 40px 72px; }
-  .page-l { border-right: var(--gutter-rule); box-shadow: inset -18px 0 24px -24px rgba(16, 32, 31, .35); }
-  .page-r { box-shadow: inset 18px 0 24px -24px rgba(16, 32, 31, .35); }
+  .page-l { border-right: var(--gutter-rule); box-shadow: inset -18px 0 24px -24px rgba(14, 26, 43, .35); }
+  .page-r { box-shadow: inset 18px 0 24px -24px rgba(14, 26, 43, .35); }
   .page-l .folio { left: 40px; } .page-r .folio { right: 40px; }
 }
 @media (max-width: 899px) { .page .folio { left: 20px; right: auto; } .page-l .folio { display: none; } }
 .spread-h { font: 700 clamp(3rem, 6.5vw, 6rem)/.9 var(--font-display); margin: 0 0 24px; }
 .spread-dek { font-size: 1.1875rem; line-height: 1.55; max-width: 36ch; color: var(--ink-2); margin: 0 0 24px; }
 .page .sec-note { font: 700 .75rem var(--font-data); text-transform: uppercase; color: var(--muted); }
-.dark { background: var(--amphibious); color: #F1EEE7; --ink: #F1EEE7; --ink-2: #D5DEDA; --muted: #A9C9C4; --shadow-c: var(--aqua-splash); }
+.dark { background: var(--amphibious); color: #F4EFE6; --ink: #F4EFE6; --ink-2: #D6DBE4; --muted: #B8C2D6; --shadow-c: var(--aqua-splash); }
 .dark .kick { color: var(--aqua-splash); }
-.dark .btn.on-color { background: var(--aqua-splash); color: #10201F; border-color: var(--aqua-splash); }
-.dark .btn.ghost.on-dark { color: #F1EEE7; border-color: #F1EEE7; background: transparent; }
-.blue { background: var(--diode-blue); color: #F1EEE7; --ink: #F1EEE7; --muted: #CFD9FF; }
+.dark .btn.on-color { background: var(--aqua-splash); color: #0E1A2B; border-color: var(--aqua-splash); }
+.dark .btn.ghost.on-dark { color: #F4EFE6; border-color: #F4EFE6; background: transparent; }
+.blue { background: var(--diode-blue); color: #F4EFE6; --ink: #F4EFE6; --muted: #CFD9FF; }
 .blue .kick { color: var(--aqua-splash); }
 
 /* Local help as an index */
@@ -114,17 +139,17 @@
 .takes a:hover .tk-n { color: var(--ink); }
 
 /* Joy as clippings */
-.spread-joy { background: var(--aqua-splash); --bone: var(--aqua-splash); --ink: #10201F; --ink-2: #1F3533; --muted: #24403F; --accent: #10201F; }
-.spread-joy .btn.on-color { background: #10201F; color: #F1EEE7; }
+.spread-joy { background: var(--aqua-splash); --bone: var(--aqua-splash); --ink: #0E1A2B; --ink-2: #22304A; --muted: #2E3A4C; --accent: #0E1A2B; }
+.spread-joy .btn.on-color { background: #0E1A2B; color: #F4EFE6; }
 .clippings { display: grid; gap: 28px; }
-.clippings .story { background: #F1EEE7; border: var(--line) solid #10201F; padding: 18px 20px; box-shadow: 4px 4px 0 #10201F; position: relative; transition: transform var(--snap) var(--ease); }
+.clippings .story { background: #F4EFE6; border: var(--line) solid #0E1A2B; padding: 18px 20px; box-shadow: 4px 4px 0 #0E1A2B; position: relative; transition: transform var(--snap) var(--ease); }
 .clippings .story:nth-child(odd) { transform: rotate(-1.2deg); } .clippings .story:nth-child(even) { transform: rotate(1deg); }
 .clippings .story::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: rgba(201, 154, 46, .75); transform: rotate(-3deg); }
 .clippings .story:hover { transform: rotate(0deg) translateY(-3px); }
 
 /* Session Watch */
 .watch-num { margin: 0; }
-.watch-num .big-num { font: 700 clamp(8rem, 18vw, 15rem)/.8 var(--font-display); color: #F1EEE7; letter-spacing: -0.03em; }
+.watch-num .big-num { font: 700 clamp(8rem, 18vw, 15rem)/.8 var(--font-display); color: #F4EFE6; letter-spacing: -0.03em; }
 .watch-h { font: 700 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--font-display); max-width: 14ch; margin: 16px 0 0; }
 .watch-line { list-style: none; margin: 0 0 32px; padding: 0 0 0 28px; border-left: var(--line) solid var(--ink); }
 .watch-line li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding: 0 0 24px; }
@@ -169,9 +194,9 @@
 .za-dek { font-family: var(--font-body) !important; font-style: normal !important; font-weight: 400; }
 .za-dek::first-letter { font: inherit !important; float: none !important; color: inherit !important; margin: 0 !important; }
 .zine-article .za-head .label { font: 700 .75rem var(--font-data); text-transform: uppercase; background: var(--ink); color: var(--bone); padding: 2px 8px; }
-.blue .kick { color: #F1EEE7; }
-.spread-joy { color: #10201F; }
-.spread-joy .story, .spread-joy .runhead { color: #10201F; }
+.blue .kick { color: #F4EFE6; }
+.spread-joy { color: #0E1A2B; }
+.spread-joy .story, .spread-joy .runhead { color: #0E1A2B; }
 /* Cover, tightened (Jan 1): no forced full-screen height, pieces sit close together */
 .cover { min-height: 0; padding-bottom: 28px; }
 .cover-grid { flex: none; padding-top: 12px; gap: 16px 40px; }
@@ -229,7 +254,7 @@ nav.on-page a { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 
 nav.on-page .cl-p { font: 700 1.5rem/1 var(--font-display); color: var(--diode-blue); }
 nav.on-page .cl-t { font: 700 1.25rem/1.15 var(--font-display); }
 nav.on-page a:hover { background: var(--aqua-splash); padding-left: 8px; }
-nav.on-page a:hover .cl-p { color: #10201F; }
+nav.on-page a:hover .cl-p { color: #0E1A2B; }
 
 /* Section spreads */
 main > .block { border-top: 0; border-bottom: var(--line) solid var(--ink); padding: 0; margin: 0; }
@@ -277,7 +302,7 @@ main > .block { border-top: 0; border-bottom: var(--line) solid var(--ink); padd
 .checklist input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 2.75rem; height: 2.75rem; margin: 0; border: var(--line) solid var(--ink); background: var(--bone); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background-color var(--fast) var(--ease); }
 .checklist input[type=checkbox]::after { content: counter(chk); font: 700 1rem var(--font-data); color: var(--muted); }
 .checklist input[type=checkbox]:checked { background: var(--aqua-splash); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-.checklist input[type=checkbox]:checked::after { content: "\\2713"; color: #10201F; font-size: 1.375rem; }
+.checklist input[type=checkbox]:checked::after { content: "\\2713"; color: #0E1A2B; font-size: 1.375rem; }
 .checklist input[type=checkbox]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .checklist label { font-size: 1.125rem; line-height: 1.5; cursor: pointer; }
 .checklist input:checked + label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--diode-blue); text-decoration-thickness: 2px; }
@@ -298,11 +323,11 @@ main > .block { border-top: 0; border-bottom: var(--line) solid var(--ink); padd
 
 /* Share form as a spread */
 .share { border: var(--line) solid var(--ink) !important; box-shadow: var(--shadow); padding: 0 !important; gap: 0 !important; margin-top: 56px !important; overflow: hidden; }
-.share > div:first-child { background: var(--amphibious); color: #F1EEE7; padding: 32px; --ink: #F1EEE7; --ink-2: #D5DEDA; --muted: #A9C9C4; }
+.share > div:first-child { background: var(--amphibious); color: #F4EFE6; padding: 32px; --ink: #F4EFE6; --ink-2: #D6DBE4; --muted: #B8C2D6; }
 .share > div:first-child a { color: var(--aqua-splash); }
 .share > div:first-child .kicker { color: var(--aqua-splash); }
-.share h2 { font: 700 clamp(2.25rem, 4vw, 3.5rem)/.92 var(--font-display); color: #F1EEE7; }
-.share .rules { color: #D5DEDA; }
+.share h2 { font: 700 clamp(2.25rem, 4vw, 3.5rem)/.92 var(--font-display); color: #F4EFE6; }
+.share .rules { color: #D6DBE4; }
 .share .story-form { padding: 32px; background: var(--bone); }
 .story-form input[type=text], .story-form input[type=email], .story-form select, .story-form textarea, .story-form input[type=file] { border: var(--line) solid var(--ink); border-radius: 0; background: var(--bone); font-family: var(--font-body); }
 .story-form input:focus, .story-form select:focus, .story-form textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -314,8 +339,8 @@ main > .block { border-top: 0; border-bottom: var(--line) solid var(--ink); padd
 .block > .wrap.feed-layout { display: grid; }
 @media (min-width: 1000px) { .block > .wrap.feed-layout { grid-template-columns: 260px minmax(0, 1fr); } }
 .feed-side { border-top: var(--line) solid var(--ink); padding-top: 12px; }
-.joy-hero { background: var(--aqua-splash); --ink: #10201F; --ink-2: #1F3533; --muted: #24403F; color: #10201F; }
-.joy-hero .kicker { color: #10201F; }
+.joy-hero { background: var(--aqua-splash); --ink: #0E1A2B; --ink-2: #22304A; --muted: #2E3A4C; color: #0E1A2B; }
+.joy-hero .kicker { color: #0E1A2B; }
 
 /* About as a magazine article */
 .about-article > .wrap.narrow { max-width: 760px; padding-top: 40px; }
@@ -338,3 +363,36 @@ main > .block { border-top: 0; border-bottom: var(--line) solid var(--ink); padd
   .feed-layout > .feed-list[data-full] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-content: start; }
   .feed-layout > .feed-list[data-full] > .story.lead, .feed-layout > .feed-list[data-full] > :not(.story) { grid-column: 1 / -1; }
 }
+
+/* Palette details */
+.b1 { background: var(--issue); } .b2 { background: var(--civic); } .b3 { background: var(--sun); } .b4 { background: var(--print); }
+.mq-civic { background: var(--civic); color: var(--paper-c); }
+.mq-civic b { color: var(--sun); }
+.ticker { background: var(--civic); } .ticker-label { background: var(--sun); color: var(--ink-c); }
+.ticker .marquee-track a:hover, .ticker .marquee-track .src, .ticker .marquee-track .sep::before { color: var(--sun); }
+.blue { background: var(--civic); }
+.blue .kick, .dark .kick, .hero-place.on-dark, .share > div:first-child .kicker, .share > div:first-child a { color: var(--sun) !important; }
+.dark .btn.on-color, .band.ink .btn.on-color { background: var(--sun) !important; color: var(--ink-c) !important; border-color: var(--sun) !important; }
+.share > div:first-child { background: var(--ink-c); }
+.spread-print .page-l.dark { background: var(--ink-c); }
+.spread-joy { background: var(--joy-c); --bone: var(--joy-c); }
+.spread-joy .clippings .story { background: var(--paper-c); }
+.clippings .story::before { background: rgba(255, 200, 67, .85); }
+.joy-hero { background: var(--joy-c); }
+.support-band { background: var(--sun) !important; }
+.sticker b, .issue-no { color: var(--civic); }
+.dateline-wrap .nav a::before { color: var(--sun); }
+.dateline-wrap .nav a[aria-current="page"], .dateline-wrap .nav a:hover { color: var(--sun); }
+.read-pct::before { color: #9DA7B8; }
+.hud-badge { background: var(--civic); color: var(--paper-c); }
+.hud-badge::before { background: var(--sun); }
+.support-pill { background: var(--sun) !important; color: var(--ink-c) !important; }
+.mini-logo:hover { color: var(--sun); }
+.help h3 { color: var(--sun) !important; }
+.progress-bar, .read-progress { background: var(--sun); }
+:root[data-theme="dark"] .spread-joy, :root[data-theme="dark"] .joy-hero { color: var(--ink-c); }
+.status.green, .tag.on, .tag.good, .chip-link[aria-pressed="true"], .chip[aria-pressed="true"], .chip.on, .chip.active, .filter-note { color: var(--ink-c) !important; border-color: var(--ink-c) !important; }
+.spread-joy, .joy-hero { --ink: var(--ink-c) !important; --ink-2: var(--ink-c) !important; --muted: var(--ink-c) !important; color: var(--ink-c); }
+.joy-hero nav.on-page .cl-head, .joy-hero .lede, .spread-joy .spread-dek { color: var(--ink-c) !important; }
+.joy-hero nav.on-page a, .joy-hero nav.on-page .cl-p { color: var(--ink-c); border-color: var(--ink-c); }
+.joy-hero nav.on-page a:hover { background: var(--paper-c); }

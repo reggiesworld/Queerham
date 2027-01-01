@@ -14,10 +14,10 @@
   /* Pantone 2027 "Birds of a Feather" (Aqua Splash palette). Only Aqua Splash #85CED1 is a published hex; the rest are screen approximations of the named Pantone colors. */
   --feather-gray: #B7AE9F; --aqua-splash: #85CED1; --polished-turquoise: #1C8C8F; --diode-blue: #2350C8;
   --gold-flake: #C99A2E; --celtic-glow: #4E9A5C; --amphibious: #0E3B3A; --willow: #9A9257;
-  --bone: #F1EEE7; --bone-2: #E4DED2; --ink: #10201F; --ink-2: #2F3E3C; --muted: #56605C;
-  --vermilion: var(--diode-blue); --vermilion-fill: var(--diode-blue); --on-vermilion: #F1EEE7; --vermilion-ink: #1D44AE;
-  --chartreuse: var(--aqua-splash); --on-chartreuse: #10201F;
-  --focus: #1D44AE; --hud: #10201F; --on-hud: #F1EEE7;
+  --bone: #F4EFE6; --bone-2: #E4DED2; --ink: #0E1A2B; --ink-2: #2F3E3C; --muted: #56605C;
+  --vermilion: var(--diode-blue); --vermilion-fill: var(--diode-blue); --on-vermilion: #F4EFE6; --vermilion-ink: #1D44AE;
+  --chartreuse: var(--aqua-splash); --on-chartreuse: #0E1A2B;
+  --focus: #1D44AE; --hud: #0E1A2B; --on-hud: #F4EFE6;
   --paper: var(--bone); --paper-2: var(--bone-2); --rule: #CBC3B5; --rule-strong: var(--ink);
   --accent: var(--vermilion-ink); --accent-ink: var(--bone);
   --joy: var(--ink); --world: var(--ink); --news: var(--ink); --take: var(--vermilion-ink); --explainer: var(--ink);
@@ -164,8 +164,8 @@ body[data-page="newsroom"] #ticker, body[data-page="live"] #ticker { display: bl
 
 /* ---------- Color-blocked bands ---------- */
 .band { padding: 64px 0; margin-bottom: 64px; }
-.band.chartreuse { --bone: var(--chartreuse); --ink: #10201F; --ink-2: #222222; --muted: #24403F; --accent: #10201F; background: var(--chartreuse); color: #10201F; border-top: var(--line) solid #10201F; border-bottom: var(--line) solid #10201F; }
-.band.ink { --bone: var(--amphibious); --ink: #F4F1EA; --ink-2: #E2DED4; --muted: #BDB8AC; --accent: var(--chartreuse); --shadow-c: var(--chartreuse); background: var(--amphibious); color: #F1EEE7; }
+.band.chartreuse { --bone: var(--chartreuse); --ink: #0E1A2B; --ink-2: #222222; --muted: #2E3A4C; --accent: #0E1A2B; background: var(--chartreuse); color: #0E1A2B; border-top: var(--line) solid #0E1A2B; border-bottom: var(--line) solid #0E1A2B; }
+.band.ink { --bone: var(--amphibious); --ink: #F4F1EA; --ink-2: #E2DED4; --muted: #BDB8AC; --accent: var(--chartreuse); --shadow-c: var(--chartreuse); background: var(--amphibious); color: #F4EFE6; }
 .band-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 @media (min-width: 1080px) { .band-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; } }
 .display-md { font: 800 clamp(2.75rem, 6.4vw, 5.5rem)/.92 var(--font-display); letter-spacing: -0.01em; margin: 0 0 16px; }
@@ -175,7 +175,7 @@ body[data-page="newsroom"] #ticker, body[data-page="live"] #ticker { display: bl
 .band .tag, .band .tag.good { border-color: currentColor; background: transparent; color: inherit; }
 .btn.on-color { background: var(--ink); color: var(--bone); }
 .btn.on-color:hover { color: var(--bone); }
-.band.ink .btn.on-color { background: var(--chartreuse); color: #10201F; border-color: var(--chartreuse); }
+.band.ink .btn.on-color { background: var(--chartreuse); color: #0E1A2B; border-color: var(--chartreuse); }
 .voices-q { font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.005em; margin: 0 0 16px; }
 .band.ink p { color: var(--ink-2); }
 
@@ -235,7 +235,7 @@ table td { border-bottom: var(--line-thin) solid var(--rule); }
 /* ---------- Footer ---------- */
 .support-band { background: var(--gold-flake); color: var(--on-chartreuse); border-top: var(--line) solid var(--on-chartreuse); }
 .support-band h2, .support-band p, .support-band .kicker { color: var(--on-chartreuse); }
-.support-band .btn { background: #10201F; color: #F1EEE7; border-color: var(--on-chartreuse); box-shadow: none; }
+.support-band .btn { background: #0E1A2B; color: #F4EFE6; border-color: var(--on-chartreuse); box-shadow: none; }
 .help { background: var(--hud); color: var(--on-hud); border-top: 0; }
 .help h3 { color: var(--chartreuse); font: 700 .875rem var(--font-data); text-transform: uppercase; }
 .help a { color: var(--on-hud); font-family: var(--font-data); }
@@ -293,13 +293,13 @@ table td { border-bottom: var(--line-thin) solid var(--rule); }
 .mq-mark { height: clamp(18px, 2.2vw, 26px); width: auto; transition: transform var(--snap) var(--ease); }
 .mq:hover .mq-mark { transform: rotate(-6deg) scale(1.08); }
 .mq-community { background: var(--bone); color: var(--ink); }
-.mq-civic { background: var(--diode-blue); color: #F1EEE7; border-color: var(--ink); }
+.mq-civic { background: var(--diode-blue); color: #F4EFE6; border-color: var(--ink); }
 .mq-civic span { font: 700 clamp(1rem, 1.6vw, 1.25rem)/1 var(--font-data); text-transform: uppercase; letter-spacing: 0; padding: 14px 0; }
 .mq-civic b { margin: 0 20px; font: 700 1.25rem var(--font-data); color: var(--aqua-splash); }
 @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker { background: var(--diode-blue); color: #F1EEE7; border-bottom: var(--line) solid var(--ink); }
-.ticker-label { background: var(--aqua-splash); color: #10201F; font: 700 .75rem var(--font-data); text-transform: uppercase; border-radius: 0; }
-.ticker .marquee-track a { color: #F1EEE7; font-family: var(--font-body); font-weight: 600; }
+.ticker { background: var(--diode-blue); color: #F4EFE6; border-bottom: var(--line) solid var(--ink); }
+.ticker-label { background: var(--aqua-splash); color: #0E1A2B; font: 700 .75rem var(--font-data); text-transform: uppercase; border-radius: 0; }
+.ticker .marquee-track a { color: #F4EFE6; font-family: var(--font-body); font-weight: 600; }
 .ticker .marquee-track a:hover { color: var(--aqua-splash); }
 .ticker .marquee-track .src { color: var(--aqua-splash); font: 700 .6875rem var(--font-data); text-transform: uppercase; }
 .ticker .marquee-track .sep::before { content: "\2726"; color: var(--aqua-splash); }
@@ -341,8 +341,8 @@ table td { border-bottom: var(--line-thin) solid var(--rule); }
 
 /* ---------- The Zine ---------- */
 .hero-place.on-dark { color: var(--aqua-splash); }
-.band.ink .btn.ghost.on-dark { color: #F1EEE7; border-color: #F1EEE7; background: transparent; }
-.band.ink .btn.ghost.on-dark:hover { background: var(--aqua-splash); color: #10201F; border-color: var(--aqua-splash); }
+.band.ink .btn.ghost.on-dark { color: #F4EFE6; border-color: #F4EFE6; background: transparent; }
+.band.ink .btn.ghost.on-dark:hover { background: var(--aqua-splash); color: #0E1A2B; border-color: var(--aqua-splash); }
 .zine-hero .display { font-size: clamp(3rem, 7.4vw, 6.5rem); }
 .issue-card { transform: rotate(1.2deg); transition: transform var(--snap) var(--ease); }
 .issue-card:hover { transform: rotate(0deg) translate(2px, 2px); box-shadow: var(--shadow-press); }

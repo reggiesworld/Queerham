@@ -45,3 +45,9 @@ queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama a
 - Keep every link, form field, id, data attribute and script hook. `site.js` and `feed.js` render the header, feeds, countdown and footer.
 - Copy: never use em dashes; "LGBTQ+" in site copy; independent and community sources only; no personal political views.
 - Test desktop (1440) and phone (390), light and dark, with Playwright before publishing. Preview branch `radar`; live branch `cloudflare`.
+
+## Palette update (Jan 1, 2027)
+The Birds of a Feather palette is replaced by a permanent palette built from the Gilbert Color wordmark (tokens at the top of `src/assets/issue.css`):
+paper `#F4EFE6`, ink `#0E1A2B`, civic blue `#00299F` (news, Session Watch, links), joy magenta `#E04CBC` (the wordmark magenta #DA3AB3, nudged lighter so ink text passes contrast) (community and Joy, background only with ink text),
+sun `#FFC843` (highlights, reader support), print orange `#FF6B00` (zine blocks only). Wordmark-only colors: `#00B3E3`, `#05CE7C`, `#DA2D2F`.
+Each year's zine takes one issue accent; 2027 is Pantone Aqua Splash `#85CED1`.
