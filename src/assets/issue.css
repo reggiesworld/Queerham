@@ -396,3 +396,5 @@ main > .block { border-top: 0; border-bottom: var(--line) solid var(--ink); padd
 .joy-hero nav.on-page .cl-head, .joy-hero .lede, .spread-joy .spread-dek { color: var(--ink-c) !important; }
 .joy-hero nav.on-page a, .joy-hero nav.on-page .cl-p { color: var(--ink-c); border-color: var(--ink-c); }
 .joy-hero nav.on-page a:hover { background: var(--paper-c); }
+.block details[id][open] > summary::after, .block details[id] > summary:hover::after { color: var(--sun); }
+.block details[id] > summary::after { color: var(--diode-blue); }
