@@ -39,7 +39,7 @@
 
   /* Masthead and dateline */
   var links = [
-    ["/pages/newsroom", "News", "newsroom"], ["/pages/session-watch", "Session Watch", "session-watch"], ["/#help", "Local help", "help"],
+    ["/pages/newsroom", "News", "newsroom"], ["/pages/session-watch", "Session Watch", "session-watch"], ["/pages/zine", "The Zine", "zine"], ["/#help", "Local help", "help"],
     ["/pages/protect", "Protect", "protect"], ["/pages/joy", "LGBTQ+ Joy", "joy"], ["/blogs/news", "Stories", "news"], ["/pages/about", "About", "about"]
   ];
   var newsPages = ["live", "states", "federal", "world"];
@@ -148,7 +148,7 @@
       '<p class="updated">Based in Birmingham, Alabama. Nothing here is legal or medical advice. Headlines in The Latest link to outside outlets that queerham does not control.</p></div>' +
       '<div><strong>Read</strong><ul><li><a href="/pages/newsroom">The Newsroom</a></li><li><a href="/pages/live">The Latest</a></li><li><a href="/pages/session-watch">Session Watch</a></li><li><a href="/pages/joy">LGBTQ+ Joy</a></li><li><a href="/pages/world">Wider world</a></li><li><a href="/blogs/news">Stories</a></li>' +
       '<li><a href="/pages/states">State tracker</a></li><li><a href="/pages/federal">Federal tracker</a></li><li><a href="/pages/vote">2026 election results</a></li></ul></div>' +
-      '<div><strong>About</strong><ul><li><a href="/pages/support">Support queerham</a></li><li><a href="/pages/about">About</a></li><li><a href="/blogs/news#share">Share your story</a></li><li><a href="/pages/about#standards">Editorial standards</a></li>' +
+      '<div><strong>About</strong><ul><li><a href="/pages/support">Support queerham</a></li><li><a href="/pages/about">About</a></li><li><a href="/pages/zine">The Zine</a></li><li><a href="/blogs/news#share">Share your story</a></li><li><a href="/pages/about#standards">Editorial standards</a></li>' +
       '<li><a href="/pages/about#corrections">Corrections</a></li><li><a href="https://www.instagram.com/queer.ham/" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
       '</div><div class="footer-word" aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="1200" height="325" loading="lazy"></div></div></div>';
   }
@@ -202,6 +202,22 @@
       sf.querySelectorAll("input, textarea, select, button").forEach(function (el) { el.disabled = true; });
     }
     var ta = sf.querySelector("textarea[name=story]"), count = document.getElementById("story-count");
+    var kindSel = document.getElementById("story-kind"), filesField = document.getElementById("files-field"), filesIn = document.getElementById("story-files"), storyLabel = document.getElementById("story-label");
+    function syncKind() {
+      if (!kindSel) return;
+      var visual = kindSel.value === "photo" || kindSel.value === "art";
+      filesField.hidden = !visual; filesIn.required = visual; ta.required = !visual;
+      storyLabel.textContent = visual ? "About this work (optional)" : "Your piece";
+      ta.placeholder = visual ? "Where, when, who, and anything you want people to know about it." : kindSel.value === "poem" ? "Paste your poem. Line breaks will be kept." : "Start anywhere. 300 to 1,200 words is a good length.";
+      count.hidden = visual;
+    }
+    if (kindSel) { kindSel.addEventListener("change", syncKind); var qk = null; try { qk = new URLSearchParams(location.search).get("kind"); } catch (e) {} if (qk && kindSel.querySelector('option[value="' + qk + '"]')) kindSel.value = qk; syncKind(); }
+    if (filesIn) filesIn.addEventListener("change", function () {
+      var bad = Array.prototype.filter.call(filesIn.files, function (f) { return f.size > 20 * 1024 * 1024; });
+      if (filesIn.files.length > 3) { filesIn.setCustomValidity("Please choose up to 3 files."); }
+      else if (bad.length) { filesIn.setCustomValidity('"' + bad[0].name + '" is over 20 MB. Please choose a smaller copy.'); }
+      else filesIn.setCustomValidity("");
+    });
     if (ta && count) ta.addEventListener("input", function () { var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; count.textContent = n + " words"; });
     sf.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -211,12 +227,12 @@
       btn.disabled = true; msg.textContent = "Sending...";
       fetch(endpoint, { method: "POST", body: new FormData(sf), headers: { Accept: "application/json" } })
         .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          sf.reset(); if (count) count.textContent = "0 words";
+          if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.message || r.status); });
+          sf.reset(); if (count) count.textContent = "0 words"; syncKind();
           sf.classList.add("sent");
-          msg.textContent = "Got it. Thank you for trusting us with your story. If we publish it, we will email you first.";
+          msg.textContent = "Got it. Thank you for trusting us with your work. If we publish it online or in print, we will email you first.";
         })
-        .catch(function () { msg.textContent = "That did not go through. Please try again in a minute."; })
+        .catch(function (err) { msg.textContent = err && err.message && err.message !== "0" && isNaN(err.message) ? err.message : "That did not go through. Please try again in a minute."; })
         .then(function () { btn.disabled = false; });
     });
   }

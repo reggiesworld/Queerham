@@ -1,0 +1,85 @@
+---
+layout: "base.njk"
+permalink: "/pages/type-test.html"
+address: "/pages/type-test"
+page_id: "type-test"
+title: "Type test | queerham"
+og_title: "Type test | queerham"
+description: "Font pairings under consideration for queerham. Not a public page."
+scripts: ["site"]
+noindex: true
+---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400&family=Gloock&family=Big+Shoulders+Display:wght@700;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap">
+<meta name="robots" content="noindex">
+<style>
+  .tt-intro { padding: 40px 0 24px; }
+  .tt-intro h1 { font: 800 clamp(2rem, 4vw, 3rem)/1 var(--font-display); margin: 0 0 8px; }
+  .tt { border-top: var(--line) solid var(--ink); padding: 40px 0 56px; }
+  .tt-name { font: 700 .8125rem var(--font-data); text-transform: uppercase; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 24px; }
+  .tt-name b { background: var(--ink); color: var(--bone); padding: 2px 8px; }
+  .tt-name span { color: var(--muted); text-transform: none; font-family: var(--font-body); font-weight: 400; font-size: .9375rem; }
+  .tt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  @media (min-width: 1000px) { .tt-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .tt h2.tt-hero { margin: 0 0 20px; line-height: .95; }
+  .tt p.tt-body { font-size: 1.1875rem; line-height: 1.55; max-width: 38ch; margin: 0 0 20px; }
+  .tt .tt-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tt .tt-tag { border: 1.5px solid var(--ink); padding: 3px 8px; font-size: .8125rem; }
+  .tt .tt-card { border: 2px solid var(--ink); box-shadow: var(--shadow); padding: 24px; background: var(--bone); }
+  .tt .tt-num { font-size: 6rem; line-height: .85; color: var(--diode-blue); }
+  .tt .tt-card h3 { margin: 16px 0 8px; line-height: 1.05; }
+  .tt .tt-card p { margin: 0; color: var(--ink-2); }
+  .tt .tt-wm { height: 40px; width: auto; margin-bottom: 20px; }
+  /* A: original */
+  .tt-a h2.tt-hero { font: 800 clamp(3rem, 7vw, 6rem) "Newsreader", serif; letter-spacing: -0.02em; }
+  .tt-a p.tt-body, .tt-a .tt-card p { font-family: "Newsreader", serif; }
+  .tt-a .tt-tag { font: 400 .875rem "Anton", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  .tt-a .tt-num { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+  .tt-a .tt-card h3 { font: 700 1.75rem "Newsreader", serif; }
+  /* B: Gilbert up front */
+  .tt-b h2.tt-hero { font: 700 clamp(3rem, 7.5vw, 6.5rem) "Gilbert", sans-serif; letter-spacing: -0.01em; }
+  .tt-b p.tt-body, .tt-b .tt-card p { font-family: "Newsreader", serif; }
+  .tt-b .tt-tag { font: 600 .75rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+  .tt-b .tt-num { font-family: "Gilbert", sans-serif; }
+  .tt-b .tt-card h3 { font: 700 1.75rem "Newsreader", serif; }
+  /* C: zine serif */
+  .tt-c h2.tt-hero { font: 400 clamp(3.25rem, 8vw, 7rem) "Gloock", serif; letter-spacing: -0.02em; }
+  .tt-c p.tt-body, .tt-c .tt-card p { font-family: "Newsreader", serif; }
+  .tt-c .tt-tag { font: 400 .875rem "Anton", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  .tt-c .tt-num { font-family: "Gloock", serif; }
+  .tt-c .tt-card h3 { font: 400 1.875rem "Gloock", serif; }
+  /* D: poster grotesk */
+  .tt-d h2.tt-hero { font: 900 clamp(3.5rem, 9vw, 8rem) "Big Shoulders Display", sans-serif; text-transform: uppercase; letter-spacing: 0; line-height: .88; }
+  .tt-d p.tt-body, .tt-d .tt-card p { font-family: "Newsreader", serif; }
+  .tt-d .tt-tag { font: 600 .75rem "IBM Plex Mono", monospace; text-transform: uppercase; }
+  .tt-d .tt-num { font: 900 7rem "Big Shoulders Display", sans-serif; }
+  .tt-d .tt-card h3 { font: 800 1.75rem "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
+</style>
+  <section class="wrap tt-intro">
+    <h1>Type test</h1>
+    <p>The same content in four pairings. Colors and layout stay the same; only the fonts change. Not linked from the site.</p>
+  </section>
+
+{% set sets = [
+  ["a", "A. The original", "Newsreader headlines and body, Anton labels, IBM Plex Mono numbers. What queerham.com uses today."],
+  ["b", "B. Gilbert up front", "Your Gilbert for headlines and big numbers, Newsreader for reading, Plex Mono for tags. The brand font does the shouting."],
+  ["c", "C. Zine serif", "Gloock, a high-contrast display serif, for headlines. Newsreader body, Anton labels. More book and magazine."],
+  ["d", "D. Poster", "Big Shoulders Display in caps for headlines, Bricolage Grotesque for story titles, Newsreader body. Gig-poster energy."]
+] %}
+{% for s in sets %}
+  <section class="wrap tt tt-{{ s[0] }}" aria-label="{{ s[1] }}">
+    <p class="tt-name"><b>{{ s[1] }}</b><span>{{ s[2] }}</span></p>
+    <div class="tt-grid">
+      <div>
+        <img class="tt-wm" src="/assets/img/queerham-color.svg" alt="" width="148" height="40">
+        <h2 class="tt-hero">The South, read.</h2>
+        <p class="tt-body">A home base for LGBTQ+ folks in Alabama and across the South. Find your people, get help, know what is coming, and help us put a year of queer Southern life in print.</p>
+        <div class="tt-tags"><span class="tt-tag">Birmingham</span><span class="tt-tag">Youth</span><span class="tt-tag">Issue 01</span><span class="tt-tag">Pride 2027</span></div>
+      </div>
+      <div class="tt-card">
+        <div class="tt-num">32</div>
+        <h3>What changed this fall, and what to watch in 2027</h3>
+        <p>A crisis line came back, a Medicaid rule took effect, and Alabama elected its first openly transgender lawmaker.</p>
+      </div>
+    </div>
+  </section>
+{% endfor %}

@@ -337,3 +337,30 @@ table td { border-bottom: var(--line-thin) solid var(--rule); }
   .draw::before { transform: scaleX(1); }
   .dir-card:hover, .dir-card:nth-child(even):hover, .card:hover .label, .support-pill:hover, .guide-row summary:hover .gi-t { transform: none; }
 }
+
+/* ---------- The Zine ---------- */
+.hero-place.on-dark { color: var(--aqua-splash); }
+.band.ink .btn.ghost.on-dark { color: #F1EEE7; border-color: #F1EEE7; background: transparent; }
+.band.ink .btn.ghost.on-dark:hover { background: var(--aqua-splash); color: #10201F; border-color: var(--aqua-splash); }
+.zine-hero .display { font-size: clamp(3rem, 7.4vw, 6.5rem); }
+.issue-card { transform: rotate(1.2deg); transition: transform var(--snap) var(--ease); }
+.issue-card:hover { transform: rotate(0deg) translate(2px, 2px); box-shadow: var(--shadow-press); }
+.issue-mark { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: var(--line-thin) solid var(--ink); }
+.issue-mark img { width: 60%; height: auto; }
+.issue-no { font: 700 clamp(4rem, 8vw, 6.5rem)/.8 var(--font-data); letter-spacing: -0.06em; color: var(--diode-blue); }
+.issue-card .radar-status dd .tag { text-align: right; }
+.zine-how { padding-bottom: 64px; }
+.zine-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gap); }
+.zine-steps li { padding: 20px; transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.zine-steps li:hover { transform: translate(2px, 2px) rotate(-0.5deg); box-shadow: var(--shadow-press); }
+.zine-steps .gi-n { display: block; font-size: 3rem; color: var(--diode-blue); margin-bottom: 8px; }
+.zine-steps h3 { margin: 0 0 8px; font-size: 1.5rem; }
+.zine-steps p { margin: 0; color: var(--ink-2); }
+.want-list { list-style: none; margin: 0 0 24px; padding: 0; border-top: var(--line-thin) solid currentColor; }
+.want-list li { padding: 12px 0; border-bottom: var(--line-thin) solid currentColor; color: var(--ink-2); }
+.want-list b { display: block; font: 700 1.25rem var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.zine-faq { padding-bottom: 80px; max-width: 900px; }
+.zine-faq details { padding: 4px 0; }
+.zine-faq summary { padding: 12px 0; cursor: pointer; }
+.zine-faq details p { margin: 0 0 16px; color: var(--ink-2); max-width: 60ch; }
+@media (prefers-reduced-motion: reduce) { .issue-card, .issue-card:hover, .zine-steps li:hover { transform: none; } }

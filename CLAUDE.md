@@ -34,7 +34,8 @@ queerham is an LGBTQ+ news, legislative tracking and community hub for Alabama a
 - Sticky civic HUD: wordmark, live scroll percentage and a live "days to session" badge for Feb. 2.
 - Alabama Radar split hero: manifesto and "What is law in Alabama now" on the left; the Session Watch 2027 card on the right with the countdown, prefiling status and quick-jump status filters.
 - Local help: a filterable directory with monospace tags and clear action links.
-- The home page is community-first: hero, Local help, Your Voices (Amphibious band), LGBTQ+ Joy (Aqua Splash band), a doorway to the newsroom, then Guides 01 to 05. No news feeds on the home page except the Joy band.
+- queerham is a news site and a print project: stories, poems, essays, photos and art collected all year; zines through the year (Issue 01 for Pride 2027) collected into an annual book. Printed contributors get credit and a free copy. `/pages/zine` explains it; the share form on `/blogs/news#share` takes all five kinds plus a print-consent box.
+- The home page is community-first: hero, Local help, Your Voices / The Zine (Amphibious band), LGBTQ+ Joy (Aqua Splash band), a doorway to the newsroom, then Guides 01 to 05. No news feeds on the home page except the Joy band.
 - News lives on its own pages: `/pages/newsroom` (lead stories, The Latest, Alabama, Wider World) plus The Latest, States, Federal, Wider World and Stories. The nav "News" item lights up on all of them.
 - Guides 01 to 05: oversized rows with monospace indices that invert on hover and expand on click.
 
