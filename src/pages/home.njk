@@ -8,130 +8,144 @@ og_title: "queerham | The South, read."
 description: "A home base for LGBTQ+ people in Alabama and across the South: local help, community stories, joy, and plain-language guides to what is happening and how to protect yourself."
 scripts: ["feed", "site"]
 ---
-  <section class="wrap radar-hero" aria-labelledby="manifesto-h">
-    <div class="manifesto">
-      <p class="hero-place">Birmingham, Alabama</p>
-      <h2 id="manifesto-h" class="display">The South, read.</h2>
-      <p class="hero-line">A home base for LGBTQ+ folks in Alabama and across the South. Find your people, get help, know what is coming, and help us put a year of queer Southern life in print.</p>
-      <div class="btn-row">
-        <a class="btn primary" href="#help">Find local help <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href="/pages/zine">The zine</a>
-      </div>
-    </div>
+  <h1 class="sr-only">queerham: LGBTQ+ community, news and guides for Alabama and the South</h1>
 
-    <aside class="radar-card module" aria-labelledby="radar-h">
-      <div class="radar-top"><h2 id="radar-h">Session Watch 2027</h2><span class="tag live">Tracking</span></div>
-      <div class="radar-count">
-        <span class="big-num" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</span>
-        <span class="radar-unit">days until the Alabama Legislature convenes in Montgomery, Tue, Feb. 2</span>
+  <section class="cover" aria-labelledby="cover-h">
+    <div class="runhead"><span>Vol. 1 / Issue 01</span><span>Birmingham, Alabama</span><span>Pride 2027</span></div>
+    <div class="cover-grid">
+      <div class="cover-mast"><img class="cover-wordmark" src="/assets/img/queerham-color.svg" alt="queerham" width="1200" height="325"></div>
+      <div class="cover-title">
+        <h2 id="cover-h" class="cover-h">The<br>South,<br>read.</h2>
+        <p class="cover-dek">A home base for LGBTQ+ folks in Alabama and across the South. Find your people, get help, know what is coming, and help us put a year of queer Southern life in print.</p>
       </div>
-      <dl class="radar-status">
-        <div><dt>Prefiling</dt><dd><span class="tag on">Open since Dec. 1</span></dd></div>
-        <div><dt>Organizational session</dt><dd><span class="tag">Jan. 12</span></dd></div>
-        <div><dt>Bills we have confirmed</dt><dd><span class="tag">None yet</span></dd></div>
-      </dl>
-      <p class="radar-jump-label">Jump to bills by status</p>
+      <div class="cover-art" aria-hidden="true">
+        <span class="blk b1"></span><span class="blk b2"></span><span class="blk b3"></span><span class="blk b4"></span>
+        <span class="cover-issue">01</span>
+        <span class="sticker"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#ring">open call / send your work / open call / send your work /</textPath></text></svg><b>Issue<br>01</b></span>
+      </div>
+      <nav class="coverlines" aria-label="Inside this issue">
+        <p class="cl-head">Inside</p>
+        <a href="#help"><span class="cl-p">02</span><span class="cl-t">Find your people<small>Local help in Birmingham and across Alabama</small></span></a>
+        <a href="#print"><span class="cl-p">03</span><span class="cl-t">Your story, in print<small>The open call for Issue 01</small></span></a>
+        <a href="#joy"><span class="cl-p">04</span><span class="cl-t">Joy<small>Wins and firsts from our community</small></span></a>
+        <a href="#watch"><span class="cl-p">05</span><span class="cl-t"><span data-countdown-to="2027-02-02">{% days "2027-02-02" %}</span> days to session<small>What to watch in Montgomery</small></span></a>
+        <a href="#back"><span class="cl-p">06</span><span class="cl-t">The newsroom<small>Stories, headlines and trackers</small></span></a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="mq mq-community" aria-label="What queerham is for">
+    <div class="mq-track">
+      <span>Find your people</span><i aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Get help</span><i aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Share your story</span><i aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Know what is coming</span><i aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Issue 01, Pride 2027</span><i aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i>
+    </div>
+  </div>
+
+  <section class="spread" id="help" aria-labelledby="help-h">
+    <div class="runhead"><span>queerham / Issue 01</span><span>Local help</span></div>
+    <div class="page page-l">
+      <h2 id="help-h" class="spread-h">Find your<br>people.</h2>
+      <p class="spread-dek">Groups doing the work in Alabama, sorted by who they serve. Know one we should add? Tell us through the story form.</p>
+      <div class="dir-filters" role="group" aria-label="Filter local help">
+        <button type="button" class="chip-link" data-dir-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-link" data-dir-filter="statewide" aria-pressed="false">Statewide</button>
+        <button type="button" class="chip-link" data-dir-filter="birmingham" aria-pressed="false">Birmingham</button>
+        <button type="button" class="chip-link" data-dir-filter="youth" aria-pressed="false">Youth</button>
+        <button type="button" class="chip-link" data-dir-filter="families" aria-pressed="false">Families</button>
+      </div>
+      <p class="sec-note" id="help-count" role="status">3 places</p>
+      <span class="folio">02</span>
+    </div>
+    <div class="page page-r">
+      <ul class="dir-index" id="help-dir">
+        <li data-tags="statewide advocacy"><h3>Alabama Equality</h3><p>Statewide advocacy</p><div class="tags"><span class="tag">Statewide</span></div><a class="dir-link" href="https://alabamaequality.org/" target="_blank" rel="noopener">Visit Alabama Equality</a></li>
+        <li data-tags="birmingham youth"><h3>Magic City Acceptance Center</h3><p>LGBTQ+ youth</p><div class="tags"><span class="tag">Youth</span><span class="tag">Birmingham</span></div><a class="dir-link" href="https://www.magiccityacceptancecenter.org/" target="_blank" rel="noopener">Visit the center</a></li>
+        <li data-tags="birmingham families"><h3>PFLAG Birmingham</h3><p>Families, plus online groups</p><div class="tags"><span class="tag">Families</span><span class="tag">2nd Tuesdays</span><span class="tag">Birmingham</span></div><a class="dir-link" href="/pages/protect#families">Meeting details</a></li>
+      </ul>
+      <span class="folio">02</span>
+    </div>
+  </section>
+
+  <section class="spread spread-print" id="print" aria-labelledby="print-h">
+    <div class="runhead"><span>queerham / Issue 01</span><span>Your Voices / The Zine</span></div>
+    <div class="page page-l dark">
+      <p class="kick">Open call</p>
+      <h2 id="print-h" class="spread-h">Your story,<br>in print.</h2>
+      <p class="spread-dek">Issue 01 of the queerham zine comes out for Pride 2027. Some of what you send runs here, some goes into the zine, and the year's best becomes a book. Printed contributors get credit and a free copy.</p>
+      <div class="btn-row"><a class="btn on-color" href="/blogs/news#share">Send your work <span aria-hidden="true">&rarr;</span></a><a class="btn ghost on-dark" href="/pages/zine">About the zine</a></div>
+      <span class="folio">03</span>
+    </div>
+    <div class="page page-r">
+      <p class="kick">What we take</p>
+      <ol class="takes">
+        <li><a href="/blogs/news?kind=story#share"><span class="tk-n">1</span><span class="tk-t">Stories</span><span class="tk-d">The wins, the weird, the everyday</span></a></li>
+        <li><a href="/blogs/news?kind=poem#share"><span class="tk-n">2</span><span class="tk-t">Poems</span><span class="tk-d">Any form, up to three</span></a></li>
+        <li><a href="/blogs/news?kind=essay#share"><span class="tk-n">3</span><span class="tk-t">Essays</span><span class="tk-d">What you think, and why</span></a></li>
+        <li><a href="/blogs/news?kind=photo#share"><span class="tk-n">4</span><span class="tk-t">Photos</span><span class="tk-d">Your people and your places</span></a></li>
+        <li><a href="/blogs/news?kind=art#share"><span class="tk-n">5</span><span class="tk-t">Art</span><span class="tk-d">Drawing, collage, textile, anything</span></a></li>
+      </ol>
+      <span class="folio">03</span>
+    </div>
+  </section>
+
+  <section class="spread spread-joy" id="joy" aria-labelledby="joy-h">
+    <div class="runhead"><span>queerham / Issue 01</span><span>LGBTQ+ Joy</span></div>
+    <div class="page page-l">
+      <h2 id="joy-h" class="spread-h">Joy.</h2>
+      <p class="spread-dek">Wins, firsts and celebrations from our community, near and far.</p>
+      <a class="btn on-color" href="/pages/joy">All the joy</a>
+      <span class="folio">04</span>
+    </div>
+    <div class="page page-r">
+      <div class="feed-list clippings" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
+      <span class="folio">04</span>
+    </div>
+  </section>
+
+  <section class="spread spread-watch" id="watch" aria-labelledby="watch-h">
+    <div class="runhead"><span>queerham / Issue 01</span><span>Session Watch 2027</span></div>
+    <div class="page page-l blue">
+      <p class="kick">Session Watch 2027</p>
+      <p class="watch-num"><span class="big-num" data-countdown-to="2027-02-02">{% days "2027-02-02" %}</span></p>
+      <h2 id="watch-h" class="watch-h">days until the Alabama Legislature convenes in Montgomery.</h2>
+      <span class="folio">05</span>
+    </div>
+    <div class="page page-r">
+      <ol class="watch-line">
+        <li class="done"><time>Dec. 1</time><span>Prefiling opened</span><span class="tag on">Open</span></li>
+        <li><time>Jan. 12</time><span>Organizational session</span></li>
+        <li><time>Feb. 2</time><span>Regular session convenes</span></li>
+        <li><time>Now</time><span>Bills we have confirmed</span><span class="tag">None yet</span></li>
+      </ol>
+      <p class="kick">Jump to bills by status</p>
       <div class="radar-jump">
         <a class="chip-link" href="/pages/session-watch?status=watching#bills">Watching</a>
         <a class="chip-link" href="/pages/session-watch?status=moving#bills">Moving</a>
         <a class="chip-link" href="/pages/session-watch?status=stopped#bills">Stopped</a>
         <a class="chip-link" href="/pages/session-watch?status=law#bills">Law</a>
       </div>
-    </aside>
-  </section>
-
-  <div class="mq mq-community" aria-label="What queerham is for">
-    <div class="mq-track">
-      <span>Find your people</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Get help</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Share your story</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Know what is coming</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i><span>Issue 01, Pride 2027</span><i aria-hidden="true"><img class="mq-mark" src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></i>
-    </div>
-  </div>
-
-  <section class="wrap help-section" id="help" aria-labelledby="help-h">
-    <div class="band-head"><h2 id="help-h">Local help</h2><span class="sec-note" id="help-count" role="status">3 places</span></div>
-    <div class="dir-filters" role="group" aria-label="Filter local help">
-      <button type="button" class="chip-link" data-dir-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="chip-link" data-dir-filter="statewide" aria-pressed="false">Statewide</button>
-      <button type="button" class="chip-link" data-dir-filter="birmingham" aria-pressed="false">Birmingham</button>
-      <button type="button" class="chip-link" data-dir-filter="youth" aria-pressed="false">Youth</button>
-      <button type="button" class="chip-link" data-dir-filter="families" aria-pressed="false">Families</button>
-    </div>
-    <ul class="dir" id="help-dir">
-      <li class="module dir-card" data-tags="statewide advocacy">
-        <h3>Alabama Equality</h3>
-        <p>Statewide advocacy</p>
-        <div class="tags"><span class="tag">Statewide</span></div>
-        <a class="dir-link" href="https://alabamaequality.org/" target="_blank" rel="noopener">Visit Alabama Equality</a>
-      </li>
-      <li class="module dir-card" data-tags="birmingham youth">
-        <h3>Magic City Acceptance Center</h3>
-        <p>LGBTQ+ youth</p>
-        <div class="tags"><span class="tag">Youth</span><span class="tag">Birmingham</span></div>
-        <a class="dir-link" href="https://www.magiccityacceptancecenter.org/" target="_blank" rel="noopener">Visit the center</a>
-      </li>
-      <li class="module dir-card" data-tags="birmingham families">
-        <h3>PFLAG Birmingham</h3>
-        <p>Families, plus online groups</p>
-        <div class="tags"><span class="tag">Families</span><span class="tag">2nd Tuesdays</span><span class="tag">Birmingham</span></div>
-        <a class="dir-link" href="/pages/protect#families">Meeting details</a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="band ink" aria-labelledby="voices-h">
-    <div class="wrap band-inner voices">
-      <div>
-        <p class="hero-place on-dark">Your Voices / The Zine</p>
-        <h2 id="voices-h" class="display-md">Your story, in print.</h2>
-      </div>
-      <div>
-        <p class="voices-q">Issue 01 of the queerham zine comes out for Pride 2027.</p>
-        <p>Send a story, poem, essay, photos or art. Some of it runs here, some goes into the zine, and the year's best becomes a book. Printed contributors get credit and a free copy.</p>
-        <div class="btn-row"><a class="btn on-color" href="/blogs/news#share">Send your work</a><a class="btn ghost on-dark" href="/pages/zine">About the zine</a></div>
-      </div>
+      <a class="btn primary" href="/pages/session-watch">Open Session Watch <span aria-hidden="true">&rarr;</span></a>
+      <span class="folio">05</span>
     </div>
   </section>
 
-  <section class="band chartreuse" aria-labelledby="joy-h">
-    <div class="wrap band-inner">
-      <div class="band-title">
-        <h2 id="joy-h" class="display-md">LGBTQ+ Joy</h2>
-        <p>Wins, firsts and celebrations from our community, near and far.</p>
-        <a class="btn on-color" href="/pages/joy">All the joy</a>
-      </div>
-      <div class="feed-list" data-feed="queer" data-topic="LGBTQ+ Joy" data-limit="3"></div>
+  <section class="spread spread-back" id="back" aria-labelledby="back-h">
+    <div class="runhead"><span>queerham / Issue 01</span><span>Back pages</span></div>
+    <div class="page page-l">
+      <p class="kick">The newsroom</p>
+      <h2 id="back-h" class="spread-h">Need the<br>news?</h2>
+      <p class="spread-dek">Our stories, explainers and the latest headlines live on their own pages, so this one can stay about us.</p>
+      <a class="btn primary" href="/pages/newsroom">Go to the newsroom <span aria-hidden="true">&rarr;</span></a>
+      <span class="folio">06</span>
     </div>
-  </section>
-
-  <div class="mq mq-civic reverse" aria-label="Session Watch dates">
-    <div class="mq-track">
-      <span>Session Watch 2027</span><b aria-hidden="true">/</b><span>Prefiling open since Dec. 1</span><b aria-hidden="true">/</b><span>Organizational session Jan. 12</span><b aria-hidden="true">/</b><span>Alabama Legislature convenes Feb. 2</span><b aria-hidden="true">/</b><span>Know your lawmakers</span><b aria-hidden="true">/</b>
-    </div>
-  </div>
-
-  <section class="wrap doorway" aria-labelledby="door-h">
-    <div class="module door">
-      <div class="door-title">
-        <p class="hero-place">The Newsroom</p>
-        <h2 id="door-h" class="display-md">Need the news?</h2>
-        <p>Our stories, explainers and the latest headlines live on their own page, so this one can stay about us.</p>
-        <a class="btn primary" href="/pages/newsroom">Go to the newsroom <span aria-hidden="true">&rarr;</span></a>
-      </div>
+    <div class="page page-r">
       <ul class="door-links">
         <li><a href="/pages/live"><b>The Latest</b><span>Headlines updated through the day</span></a></li>
         <li><a href="/blogs/news"><b>Our stories</b><span>Explainers, reporting and your voices</span></a></li>
         <li><a href="/pages/states"><b>State tracker</b><span>What is law across the South</span></a></li>
         <li><a href="/pages/federal"><b>Federal tracker</b><span>Washington, the courts and agency rules</span></a></li>
+        <li><a href="/pages/protect"><b>Protect yourself</b><span>Checklists for couples, parents and trans folks</span></a></li>
+        <li><a href="/pages/about#standards"><b>Our standards</b><span>How we report and fix mistakes</span></a></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="wrap guides" aria-labelledby="guides-h">
-    <div class="band-head"><h2 id="guides-h">Guides</h2><span class="sec-note">Trackers and how-tos</span></div>
-    <div class="guide-rows">
-      <details class="guide-row"><summary><span class="gi-n">01</span><span class="gi-t">State by state</span></summary><div class="gi-body"><p>What is law now in Alabama and across the South, and what to watch in 2027.</p><a class="dir-link" href="/pages/states">Open the state tracker</a></div></details>
-      <details class="guide-row"><summary><span class="gi-n">02</span><span class="gi-t">Federal</span></summary><div class="gi-body"><p>Executive orders, agency rules and Supreme Court cases, and where each stands in court.</p><a class="dir-link" href="/pages/federal">Open the federal tracker</a></div></details>
-      <details class="guide-row"><summary><span class="gi-n">03</span><span class="gi-t">Protect yourself</span></summary><div class="gi-body"><p>Checklists for couples, parents, trans folks and everyone: documents, privacy, legal help.</p><a class="dir-link" href="/pages/protect">Open the checklists</a></div></details>
-      <details class="guide-row"><summary><span class="gi-n">04</span><span class="gi-t">Session Watch</span></summary><div class="gi-body"><p>Every 2027 bill in Montgomery that touches LGBTQ+ life, tracked from filing to signature.</p><a class="dir-link" href="/pages/session-watch">Open Session Watch</a></div></details>
-      <details class="guide-row"><summary><span class="gi-n">05</span><span class="gi-t">Our standards</span></summary><div class="gi-body"><p>How we separate news from opinion, and how we fix mistakes in public.</p><a class="dir-link" href="/pages/about#standards">Read our standards</a></div></details>
+      <span class="folio">06</span>
     </div>
   </section>

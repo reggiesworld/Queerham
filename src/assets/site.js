@@ -554,7 +554,7 @@
         (function tick(t) { var k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(tick); })(t0);
       });
     }, { threshold: 0.6 });
-    document.querySelectorAll(".radar-count .big-num").forEach(function (el) { rolled.observe(el); });
+    document.querySelectorAll(".radar-count .big-num, .watch-num .big-num").forEach(function (el) { rolled.observe(el); });
     // Section rules draw in as they enter the screen
     var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
     document.querySelectorAll(".band-head, .guide-rows, .door-links").forEach(function (el) { el.classList.add("draw"); seen.observe(el); });

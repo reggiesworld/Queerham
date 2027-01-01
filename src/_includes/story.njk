@@ -1,15 +1,23 @@
 ---
 layout: base.njk
 ---
-  <article class="article">
-    <div class="wrap narrow">
-      <a class="back" href="/blogs/news">All stories</a>
-      <header>
-        <span class="label {{ type }}">{{ type | typeName }}</span>
-        <h1 style="margin-top:12px">{{ title }}</h1>
-        <p class="dek">{{ description }}</p>
-        <p class="meta">{% if type == "voices" %}By {% endif %}<span class="byline">{{ byline or "queerham" }}</span><br><time datetime="{{ date | isoDay }}">{{ date | apDate }}</time>{% if places.length %} <span class="places">/ {{ places | join(", ") }}</span>{% endif %}</p>
-      </header>
+  <article class="article zine-article">
+    <div class="runhead wrap"><span><a href="/blogs/news">queerham / Stories</a></span><span>{{ type | typeName }}</span></div>
+    <header class="za-head wrap">
+      <span class="label {{ type }}">{{ type | typeName }}</span>
+      <h1 class="za-title">{{ title }}</h1>
+      <p class="dek za-dek">{{ description }}</p>
+    </header>
+    <div class="za-body wrap">
+      <aside class="za-margin">
+        <p class="meta"><span class="za-k">By</span><span class="byline">{{ byline or "queerham" }}</span></p>
+        <p class="meta"><span class="za-k">Published</span><time datetime="{{ date | isoDay }}">{{ date | apDate }}</time></p>
+        {% if places.length %}<p class="meta"><span class="za-k">Places</span><span class="places">{{ places | join(", ") }}</span></p>{% endif %}
+        <a class="back" href="/blogs/news">All stories</a>
+      </aside>
+      <div class="za-text">
 {{ content | safe }}
+        <p class="za-end" aria-hidden="true"><img src="/assets/img/queerham-color.svg" alt="" width="74" height="20"></p>
+      </div>
     </div>
   </article>
