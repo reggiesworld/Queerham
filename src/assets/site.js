@@ -538,6 +538,37 @@
     }
   }
 
+  /* Issue 01: numbered "On this page" contents, built from each page's sections */
+  document.querySelectorAll("nav.on-page").forEach(function (nav) {
+    var heads = [];
+    var slug = function (t) { return t.toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40); };
+    var used = {};
+    var add = function (el, label, target) {
+      if (!label) return;
+      var id = target.id || ("sec-" + slug(label)); if (used[id]) id += "-" + heads.length; used[id] = 1;
+      if (!target.id) target.id = id;
+      heads.push({ id: target.id, label: label, el: el });
+    };
+    var main = document.getElementById("main") || document;
+    if (nav.classList.contains("about-toc")) {
+      main.querySelectorAll(".about-article h2").forEach(function (h) { add(h, h.textContent.trim(), h); });
+    } else {
+      main.querySelectorAll(".block .section-head h2, .block details[id] > summary, .share h2").forEach(function (h) {
+        var tgt = h.tagName === "SUMMARY" ? h.parentNode : (h.closest(".block") || h.closest("section") || h);
+        add(h, h.textContent.trim(), tgt);
+      });
+    }
+    if (heads.length < 2) return;
+    nav.innerHTML = '<p class="cl-head">On this page</p>' + heads.map(function (x, i) {
+      var n = (i + 1 < 10 ? "0" : "") + (i + 1);
+      x.el.setAttribute("data-n", n);
+      return '<a href="#' + x.id + '"><span class="cl-p">' + n + '</span><span class="cl-t">' + x.label.replace(/</g, "&lt;") + "</span></a>";
+    }).join("");
+    nav.hidden = false;
+    // A summary link opens that state
+    nav.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.tagName === "DETAILS") t.open = true; });
+  });
+
   /* Radar motion details */
   var calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   // Community marquees: duplicate each track once so it loops without a seam
