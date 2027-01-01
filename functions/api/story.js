@@ -56,8 +56,17 @@ export async function onRequestPost({ request, env }) {
       await putFile(env, key, files[i]);
       keys.push(key);
     }
-    await env.STORIES.prepare("INSERT INTO stories (received_at, name, email, city, state, headline, story, consent, status, kind, print, files) VALUES (?, ?, ?, ?, ?, ?, ?, 'yes', 'new', ?, ?, ?)")
-      .bind(stamp, s.name, s.email, s.city, s.state, s.headline, s.story, kind, get("print", 5) === "yes" ? "yes" : "no", keys.length ? JSON.stringify(keys) : null).run();
+    const print = get("print", 5) === "yes" ? "yes" : "no";
+    try {
+      await env.STORIES.prepare("INSERT INTO stories (received_at, name, email, city, state, headline, story, consent, status, kind, print, files) VALUES (?, ?, ?, ?, ?, ?, ?, 'yes', 'new', ?, ?, ?)")
+        .bind(stamp, s.name, s.email, s.city, s.state, s.headline, s.story, kind, print, keys.length ? JSON.stringify(keys) : null).run();
+    } catch (e) {
+      // Database made before the kind/print/files columns (see schema.sql): keep the submission, noting those details in the text.
+      if (!/no column|no such column/i.test(String(e && e.message))) throw e;
+      const note = `[${kind}; print: ${print}${keys.length ? "; files: " + keys.join(", ") : ""}]\n\n`;
+      await env.STORIES.prepare("INSERT INTO stories (received_at, name, email, city, state, headline, story, consent, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'yes', 'new')")
+        .bind(stamp, s.name, s.email, s.city, s.state, s.headline, note + (s.story || "(no text)")).run();
+    }
   } catch (e) {
     console.error("submission not saved:", e && e.message);
     return reply(request, 500, "That did not go through. Please try again in a minute.");
