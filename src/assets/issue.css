@@ -172,3 +172,31 @@
 .blue .kick { color: #F1EEE7; }
 .spread-joy { color: #10201F; }
 .spread-joy .story, .spread-joy .runhead { color: #10201F; }
+/* Cover, tightened (Jan 1): no forced full-screen height, pieces sit close together */
+.cover { min-height: 0; padding-bottom: 28px; }
+.cover-grid { flex: none; padding-top: 12px; gap: 16px 40px; }
+.cover-mast { margin-bottom: -4px; }
+.cover-h { font-size: clamp(3.5rem, 8.5vw, 8rem); margin-bottom: 16px; }
+.cover-dek { font-size: 1.1875rem; }
+.cover-art { min-height: 180px; margin-top: 8px; }
+.cover-issue { font-size: clamp(5rem, 11vw, 8.5rem); }
+@media (min-width: 1000px) {
+  .cover-grid { grid-template-rows: auto auto auto; align-items: start; }
+  .coverlines { align-self: start; margin-top: 8px; }
+  .cover-art { min-height: 200px; }
+}
+/* Cover layout v3: headline on two wide lines; summary and collage side by side beside the contents */
+.cover-grid { grid-template-areas: "mast" "title" "dek" "art" "lines"; }
+.cover-dek { grid-area: dek; }
+.cover-h { font-size: clamp(3.25rem, 9.5vw, 6rem); margin: 0; }
+@media (min-width: 1000px) {
+  .cover-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; grid-template-areas: "mast mast mast" "title title lines" "dek art lines"; gap: 20px 32px; }
+  .cover-h { font-size: clamp(4rem, 7.4vw, 7.25rem); line-height: .88; }
+  .cover-art { min-height: 0; height: 100%; margin-top: 0; }
+  .cover-dek { align-self: start; }
+  .coverlines { align-self: stretch; margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .coverlines a { padding: 10px 0; }
+  .cl-t { font-size: 1.375rem; }
+  .cover-issue { font-size: clamp(4.5rem, 7vw, 6.5rem); left: 4%; bottom: 0; }
+  .sticker { width: 108px; height: 108px; top: -20px; right: -4px; }
+}
